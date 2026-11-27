@@ -215,6 +215,25 @@ export async function tagOrderSynced(order, syncedTag = 'odoo-synced') {
 }
 
 /**
+ * Markeert een variant als verkocht (metafield custom.verkocht = true).
+ * De kaarsenpagina toont zulke varianten met het label "Verkocht" zolang de
+ * voorraad 0 is; komt er weer voorraad, dan verschijnt het stuk gewoon terug.
+ */
+export async function markVariantSold(variantId) {
+  const mutation = `mutation($m: [MetafieldsSetInput!]!) {
+    metafieldsSet(metafields: $m) { userErrors { field message } }
+  }`;
+  const data = await shopifyGraphql(mutation, { m: [{
+    ownerId: `gid://shopify/ProductVariant/${variantId}`,
+    namespace: 'custom', key: 'verkocht', type: 'boolean', value: 'true',
+  }] });
+  const errs = data && data.metafieldsSet ? data.metafieldsSet.userErrors : [];
+  if (errs && errs.length) {
+    throw new Error(`Verkocht-label op variant ${variantId} mislukt: ${errs.map((e) => e.message).join('; ')}`);
+  }
+}
+
+/**
  * Beschikbare voorraad lezen/zetten rechtstreeks op inventory_item_id
  * (scheelt een extra SKU-lookup in de batch).
  */

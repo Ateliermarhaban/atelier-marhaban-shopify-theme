@@ -61,6 +61,16 @@ async function shopifyToOdoo() {
         }
         const newQty = await odoo.adjustOnHandQty(item.sku, -item.quantity);
         log(`[shopify->odoo] ${item.sku}: -${item.quantity} -> Odoo on-hand = ${newQty}`);
+        // Laatste stuk verkocht: label "Verkocht" op de kaarsenpagina.
+        // Los van de afboeking: een fout hier mag de order niet op fout zetten.
+        if (item.variant_id && Number(newQty) <= 0) {
+          try {
+            await shopify.markVariantSold(item.variant_id);
+            log(`[verkocht] ${item.sku}: label 'Verkocht' gezet.`);
+          } catch (e) {
+            log(`[verkocht] ${item.sku}: label zetten mislukt:`, e.message);
+          }
+        }
       } catch (err) {
         allOk = false;
         log(`[shopify->odoo] FOUT voor SKU ${item.sku} (order ${order.id}):`, err.message);
