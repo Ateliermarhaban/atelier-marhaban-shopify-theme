@@ -84,10 +84,22 @@
             "button_label": "Bekijk de bejmats",
             "link": "shopify://collections/bejmats"
           }
+        },
+        "tegel_kleine_potten": {
+          "type": "text_block",
+          "settings": {
+            "enable_media": true,
+            "image": "shopify://shop_images/jamila-klein-sfeer-02.jpg",
+            "title": "Kleine potten",
+            "text": "<p>Op de schijf gedraaid in Marrakech, 15 cm hoog. Zes afwerkingen, tot dertien kleuren per afwerking.</p>",
+            "button_label": "Bekijk de kleine potten",
+            "link": "shopify://products/jamila-klein"
+          }
         }
       },
       "block_order": [
         "tegel_kaarsen",
+        "tegel_kleine_potten",
         "tegel_zelliges",
         "tegel_bejmats",
         "tegel_cadeaubon"
