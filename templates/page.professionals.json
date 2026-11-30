@@ -85,14 +85,23 @@
         "text_FRHEKf": {
           "type": "text",
           "settings": {
-            "text": "<p><strong>1. Je vraagt een pro-account aan</strong><br/>Met het formulier onderaan deze pagina. Vermeld je btw-nummer en je beroepsgroep.<br/>-<br/><strong>2. Ik bekijk elke aanvraag zelf</strong><br/>Je account krijgt de voorwaarden van jouw beroepsgroep: architect, tegelhandel of verdeler, winkel of project.<br/>-<br/><strong>3. Je krijgt een uitnodiging per mail</strong><br/>Je kiest een wachtwoord en logt in op pro.atelier-marhaban.com.</p>",
+            "text": "<p><strong>1. Je vraagt een pro-account aan</strong><br/>Met het formulier in de pro-webshop. Vermeld je btw-nummer en je soort zaak.<br/>-<br/><strong>2. Ik bekijk elke aanvraag zelf</strong><br/>Je account krijgt de voorwaarden van jouw beroepsgroep: architect, tegelhandel of verdeler, winkel of project.<br/>-<br/><strong>3. Je krijgt een uitnodiging per mail</strong><br/>Je kiest een wachtwoord en logt in op pro.atelier-marhaban.com.</p>",
             "enlarge_text": false
+          }
+        },
+        "button_aanvraag": {
+          "type": "button",
+          "settings": {
+            "button_label": "Pro-account aanvragen",
+            "button_link": "https://pro.atelier-marhaban.com/#toegang",
+            "button_style": "primary"
           }
         }
       },
       "block_order": [
         "heading_BDn8mr",
-        "text_FRHEKf"
+        "text_FRHEKf",
+        "button_aanvraag"
       ],
       "name": "Rich text",
       "settings": {
@@ -255,87 +264,6 @@
         "color_scheme": "1"
       }
     },
-    "contact_form_jDChLk": {
-      "type": "contact-form",
-      "blocks": {
-        "name_input_4Jzr4N": {
-          "type": "name_input",
-          "settings": {
-            "half_width": false
-          }
-        },
-        "custom_input_VThMA4": {
-          "type": "custom_input",
-          "settings": {
-            "title": "Bedrijfsnaam",
-            "type": "text",
-            "required": true,
-            "half_width": true
-          }
-        },
-        "email_input_anCde3": {
-          "type": "email_input",
-          "settings": {
-            "half_width": true
-          }
-        },
-        "phone_input_DzdpX3": {
-          "type": "phone_input",
-          "settings": {
-            "required": true,
-            "half_width": true
-          }
-        },
-        "message_input_hXrCxc": {
-          "type": "message_input",
-          "settings": {
-            "half_width": false
-          }
-        },
-        "custom_btw": {
-          "type": "custom_input",
-          "settings": {
-            "title": "Btw-nummer",
-            "type": "text",
-            "required": true,
-            "half_width": true
-          }
-        },
-        "custom_website": {
-          "type": "custom_input",
-          "settings": {
-            "title": "Website",
-            "type": "text",
-            "required": false,
-            "half_width": true
-          }
-        },
-        "custom_groep": {
-          "type": "custom_dropdown",
-          "settings": {
-            "title": "Beroepsgroep",
-            "multiple_options": "Architect of interieurontwerper\nTegelhandel of verdeler\nWinkel of conceptstore\nHotel, horeca of project\nAndere",
-            "half_width": false
-          }
-        }
-      },
-      "block_order": [
-        "name_input_4Jzr4N",
-        "custom_input_VThMA4",
-        "custom_btw",
-        "custom_groep",
-        "email_input_anCde3",
-        "phone_input_DzdpX3",
-        "custom_website",
-        "message_input_hXrCxc"
-      ],
-      "name": "Contact form",
-      "settings": {
-        "contact_title": "Pro-account aanvragen",
-        "contact_text": "<p>Ik bekijk elke aanvraag zelf. Na goedkeuring krijg je een uitnodiging om in te loggen.</p>",
-        "color_scheme": "default"
-      }
-    },
     "rich_text_proshop": {
       "type": "rich-text",
       "blocks": {
@@ -384,7 +312,6 @@
     "image_with_text_EeUQaf",
     "rich_text_TWXPEY",
     "testimonials_nmAYCw",
-    "image_with_text_Ng68EQ",
-    "contact_form_jDChLk"
+    "image_with_text_Ng68EQ"
   ]
 }
