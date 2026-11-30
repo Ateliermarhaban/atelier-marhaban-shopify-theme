@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "localization": {
@@ -468,6 +477,18 @@
       "contact": {
         "company_label": "Company name and VAT number",
         "optional_company_label": "Company name and VAT number (optional)"
+      },
+      "order_summary": {
+        "return_rules_experiment": {
+          "refund_policy_link_text": "Return policy"
+        }
+      }
+    }
+  },
+  "customer_accounts": {
+    "order_details": {
+      "returns": {
+        "return_and_refund_modal_header": "Return policy"
       }
     }
   }
