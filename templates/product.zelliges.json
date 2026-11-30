@@ -124,7 +124,7 @@
         "custom_liquid_staal": {
           "type": "custom-liquid",
           "settings": {
-            "custom_liquid": "{%- assign staal = all_products['staal-zellige'] -%}{%- if staal and staal.available -%}{%- assign vorm = product.title | split: ' - ' | first -%}{%- assign kleur = product.title | split: ' - ' | last -%}{%- assign staal_variant = staal.selected_or_first_available_variant -%}{%- assign gevonden = false -%}{%- for v in staal.variants -%}{%- if v.option1 == vorm and v.option2 == kleur -%}{%- assign staal_variant = v -%}{%- assign gevonden = true -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if gevonden -%}<form method=\"post\" action=\"{{ routes.cart_add_url }}\" style=\"margin-top:0.5rem\"><input type=\"hidden\" name=\"id\" value=\"{{ staal_variant.id }}\"><input type=\"hidden\" name=\"quantity\" value=\"1\"><button type=\"submit\" class=\"btn btn--secondary\" style=\"width:100%\">Eerst een staal: {{ staal_variant.price | money }}</button><p style=\"margin-top:0.5rem;font-size:0.9em\">Eén stuk {{ vorm | downcase }} in {{ kleur }}, verzending inbegrepen.</p></form>{%- endif -%}{%- endif -%}",
+            "custom_liquid": "{%- assign staal = all_products['staal-zellige'] -%}\n{%- if staal and staal.available -%}\n{%- assign vorm = product.title | split: ' - ' | first -%}\n{%- assign kleur = product.title | split: ' - ' | last -%}\n{%- assign vormen = 'Vierkant,Rechthoek,Hexa,Trapezium,Scala' | split: ',' -%}\n{%- assign coll_handles = 'vierkante-zelliges,zelliges-rechthoek,hexa,zelliges-trapezium,zelliges-scala' | split: ',' -%}\n{%- assign aantal = 0 -%}\n<div class=\"am-stalen\" style=\"margin-top:0.75rem\">\n  <p style=\"margin:0 0 0.5rem;font-weight:600\">Eerst stalen in {{ kleur }}</p>\n  <form class=\"am-stalen-form\" method=\"post\" action=\"{{ routes.cart_add_url }}\">\n    <div style=\"display:flex;flex-wrap:wrap;gap:0.4rem 1.1rem;margin-bottom:0.6rem\">\n    {%- for v in vormen -%}\n      {%- assign sv = nil -%}\n      {%- for s in staal.variants -%}{%- if s.option1 == v and s.option2 == kleur and s.available -%}{%- assign sv = s -%}{%- break -%}{%- endif -%}{%- endfor -%}\n      {%- if sv -%}\n        {%- assign aantal = aantal | plus: 1 -%}\n        <label style=\"display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer\">\n          <input type=\"checkbox\" value=\"{{ sv.id }}\" {% if v == vorm %}checked{% endif %}> {{ v }}\n        </label>\n      {%- endif -%}\n    {%- endfor -%}\n    </div>\n    {%- if aantal > 0 -%}\n    <button type=\"submit\" class=\"btn btn--secondary\" style=\"width:100%\">Stalen in winkelmandje</button>\n    <p style=\"margin-top:0.5rem;font-size:0.9em\">Eén stuk per vorm, verzending inbegrepen. 1 staal {{ staal.price | money }}, 2 of 3 stalen € 10 per staal, vanaf 4 stalen € 7,50 per staal. Bestel je daarna 5 m² of meer, dan krijg je het bedrag van je stalen terug.</p>\n    {%- endif -%}\n  </form>\n  {%- capture andere -%}\n    {%- for v in vormen -%}\n      {%- if v != vorm -%}\n        {%- assign c = collections[coll_handles[forloop.index0]] -%}\n        {%- for p in c.products -%}\n          {%- assign pk = p.title | split: ' - ' | last -%}\n          {%- if pk == kleur -%}<a href=\"{{ p.url }}\">{{ v }}</a>§{%- break -%}{%- endif -%}\n        {%- endfor -%}\n      {%- endif -%}\n    {%- endfor -%}\n  {%- endcapture -%}\n  {%- assign andere = andere | strip | remove_last: \"§\" | replace: \"§\", \" · \" -%}\n  {%- if andere != blank -%}\n  <p class=\"am-andere-vormen\" style=\"margin-top:0.4rem;font-size:0.9em\">{{ kleur }} in een andere vorm: {{ andere }}</p>\n  {%- endif -%}\n</div>\n<script>\ndocument.querySelectorAll('.am-stalen-form').forEach(function(f){\n  f.addEventListener('submit', function(e){\n    e.preventDefault();\n    var items = Array.prototype.map.call(f.querySelectorAll('input[type=checkbox]:checked'), function(c){ return { id: parseInt(c.value, 10), quantity: 1 }; });\n    if (!items.length) { alert('Kies minstens één vorm.'); return; }\n    fetch('{{ routes.cart_add_url }}.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ items: items }) })\n      .then(function(){ window.location.href = '{{ routes.cart_url }}'; });\n  });\n});\n</script>\n{%- endif -%}\n",
             "show_in_quickbuy": false
           }
         }
@@ -174,55 +174,10 @@
         "show_vendor": false,
         "grid": 5
       }
-    },
-    "product_template_product_list_hmTrLw": {
-      "type": "product-template-product-list",
-      "name": "Product list",
-      "settings": {
-        "title": "Combineert mooi Ton sur Ton",
-        "product_list": "{{ product.metafields.custom.ton_sur_ton.value }}",
-        "hide_if_empty": true,
-        "show_vendor": false,
-        "enable_carousel": true,
-        "grid": 5,
-        "color_scheme": "2",
-        "full_width": true
-      }
-    },
-    "product_template_product_list_kf7yXg": {
-      "type": "product-template-product-list",
-      "name": "Product list",
-      "settings": {
-        "title": "Combineert mooi Neutraal & Tijdloos",
-        "product_list": "{{ product.metafields.custom.neutraal_tijdloos.value }}",
-        "hide_if_empty": true,
-        "show_vendor": false,
-        "enable_carousel": true,
-        "grid": 5,
-        "color_scheme": "2",
-        "full_width": true
-      }
-    },
-    "product_template_product_list_XCTBrb": {
-      "type": "product-template-product-list",
-      "name": "Product list",
-      "settings": {
-        "title": "Combineert mooi met Contrast & Karakter",
-        "product_list": "{{ product.metafields.custom.contrast_karakter.value }}",
-        "hide_if_empty": true,
-        "show_vendor": false,
-        "enable_carousel": true,
-        "grid": 5,
-        "color_scheme": "2",
-        "full_width": true
-      }
     }
   },
   "order": [
     "main",
-    "related-products",
-    "product_template_product_list_hmTrLw",
-    "product_template_product_list_kf7yXg",
-    "product_template_product_list_XCTBrb"
+    "related-products"
   ]
 }
