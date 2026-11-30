@@ -48,7 +48,7 @@
         "overlay_style": "shadow",
         "coll_desc_pos": "below",
         "coll_num_per_page_int": 24,
-        "grid": 5,
+        "grid": 4,
         "show_vendor": false,
         "show_total": false,
         "enable_filtering": false,
@@ -193,7 +193,7 @@
           "vierkant-heritage-green",
           "vierkant-terracotta-rose",
           "vierkant-prado-ochre",
-          "vierkant-vintage-rose-3190"
+          "vierkant-vintage-rose"
         ],
         "show_vendor": false,
         "enable_carousel": true,
