@@ -78,9 +78,8 @@
         },
         "set_drie": {
           "type": "richtext",
-          "disabled": true,
           "settings": {
-            "richtext": "<p><strong>Drie Jamila's: € 49.</strong> Kies drie potjes in de kleuren die je wil. In het winkelmandje wordt de setprijs automatisch verrekend.</p>",
+            "richtext": "<p><strong>Drie Jamila's: € 49.</strong> Kies drie potjes in de kleuren die je wil. De korting komt er vanzelf bij in je winkelmandje.</p>",
             "icon": "",
             "icon_size": "small",
             "enable_box": true,
@@ -201,7 +200,7 @@
         "tekst": {
           "type": "text",
           "settings": {
-            "text": "<p>Jamila staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank.</p>",
+            "text": "<p>Jamila staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
             "enlarge_text": false
           }
         }
@@ -221,7 +220,6 @@
     },
     "vragen": {
       "type": "collapsible-tabs",
-      "name": "Veelgestelde vragen",
       "blocks": {
         "v1": {
           "type": "question",
@@ -274,6 +272,7 @@
         "v5",
         "v6"
       ],
+      "name": "Veelgestelde vragen",
       "settings": {
         "title": "Vragen over Jamila"
       }
