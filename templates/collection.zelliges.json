@@ -48,7 +48,7 @@
         "overlay_style": "shadow",
         "coll_desc_pos": "below",
         "coll_num_per_page_int": 24,
-        "grid": 5,
+        "grid": 4,
         "show_vendor": false,
         "show_total": false,
         "enable_filtering": false,
@@ -74,7 +74,8 @@
         "rel_coll_gall_overlay_style": "shadow",
         "rel_coll_gall_text_alignment": "center center",
         "rel_coll_grid_mobile": "2"
-      }
+      },
+      "disabled": true
     },
     "image_with_text_qi3e7T": {
       "type": "image-with-text",
@@ -193,7 +194,7 @@
           "vierkant-heritage-green",
           "vierkant-terracotta-rose",
           "vierkant-prado-ochre",
-          "vierkant-vintage-rose-3190"
+          "vierkant-vintage-rose"
         ],
         "show_vendor": false,
         "enable_carousel": true,
@@ -467,11 +468,38 @@
         "coll_thumb_text_align_y": "top",
         "coll_button_style": "primary"
       }
+    },
+    "kleuren": {
+      "type": "product-list",
+      "name": "Kies een kleur",
+      "settings": {
+        "title": "Of begin bij de kleur",
+        "product_list": [
+          "vierkant-naturel",
+          "vierkant-fossil-beige",
+          "vierkant-cloudstone",
+          "vierkant-golden-dune",
+          "vierkant-vintage-rose",
+          "vierkant-terracotta-rose",
+          "vierkant-sahara-sunset",
+          "vierkant-prado-ochre",
+          "vierkant-atlas-green",
+          "vierkant-heritage-green",
+          "vierkant-indigo-blue",
+          "vierkant-brilliant-black"
+        ],
+        "show_vendor": false,
+        "enable_carousel": false,
+        "grid": 4,
+        "color_scheme": "default",
+        "full_width": false
+      }
     }
   },
   "order": [
     "rich_text_d4YttQ",
     "vormen",
+    "kleuren",
     "main",
     "background_video_FrXbUM",
     "image_with_text_qi3e7T",
