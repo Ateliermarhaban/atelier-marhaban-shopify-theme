@@ -15,7 +15,7 @@
         ".product-grid { max-width: 900px; margin-left: auto; margin-right: auto; }"
       ],
       "settings": {
-        "show_title": false,
+        "show_title": true,
         "show_image_behind_heading": false,
         "heading_image_height": "medium",
         "overlay_style": "shadow",
