@@ -110,7 +110,7 @@
           "settings": {
             "title": "Maten",
             "icon": "",
-            "content": "<p>18 cm hoog, 13 cm diameter.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
+            "content": "<p>18 cm hoog, 13 cm diameter, met een gaatje in de bodem.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -225,7 +225,7 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja, in email of mat email. Zet de plant in een plastic kweekpotje zonder gaten, dan blijft het water in dat potje. Naturel witte klei neemt vocht op. Zonder plant is Amara een vaas voor droogbloemen of een korte tak.</p>"
+            "answer": "<p>Ja, in email of mat email. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic kweekpotje zonder gaten: dan blijft het water in dat potje. Uitzonderlijk zit er een pot zonder gaatje tussen. Naturel witte klei neemt vocht op. Zonder plant is Amara een vaas voor droogbloemen of een korte tak.</p>"
           }
         },
         "v2": {
@@ -296,7 +296,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Amara S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email of mat email. Zet de plant in een plastic kweekpotje zonder gaten. Naturel witte klei neemt vocht op.\"}},{\"@type\":\"Question\",\"name\":\"Mag Amara S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Amara S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"18 cm hoog en 13 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Amara S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email of mat email. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic kweekpotje zonder gaten. Naturel witte klei neemt vocht op.\"}},{\"@type\":\"Question\",\"name\":\"Mag Amara S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Amara S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"18 cm hoog en 13 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
