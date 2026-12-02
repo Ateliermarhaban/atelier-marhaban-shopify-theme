@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "hero": {
       "type": "slideshow",
@@ -216,20 +215,18 @@
       "settings": {
         "title": "Klaar om te geven",
         "product_list": [
-          "el-fassia",
-          "sahara-pot",
-          "leopard",
-          "zebra",
-          "sahara-beehive",
-          "berberia",
-          "nazar",
-          "geo"
+          "jamila-klein",
+          "amara-klein",
+          "kasbah-klein"
         ],
         "show_vendor": false,
         "enable_carousel": true,
         "grid": 4,
         "color_scheme": "default",
-        "full_width": false
+        "full_width": false,
+        "collection": "geurkaarsen-in-stock",
+        "mix_every": 3,
+        "max_products": 12
       }
     },
     "professionals": {

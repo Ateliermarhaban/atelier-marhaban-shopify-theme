@@ -22,6 +22,57 @@
 
     <div class="collection-listing fade-in-up{% if section.settings.enable_carousel %} slider {% if section.settings.full_width %}slider--edge-peek{% endif %} slider--mobile-container-pad slider--no-scrollbar{% endif %}" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
       <div class="product-grid product-grid--per-row-{{ section.settings.grid }} product-grid--per-row-mob-{{ settings.prod_thumb_mob_per_row }}{% if section.settings.enable_carousel %} slider__grid product-grid--carousel{% endif %}">
+        {%- if section.settings.collection != blank -%}
+          {%- comment -%}
+            Atelier Marhaban: enkel wat op voorraad is. Producten uit de collectie,
+            met na elke [mix_every] stuks één product uit de productlijst ertussen.
+            Geen voorraad (voorraad bijgehouden, alle varianten 0) = niet tonen.
+          {%- endcomment -%}
+          {%- assign max = section.settings.max_products -%}
+          {%- assign every = section.settings.mix_every -%}
+          {%- assign shown = 0 -%}
+          {%- assign coll_count = 0 -%}
+          {%- assign list_done = ',' -%}
+          {%- for product in section.settings.collection.products -%}
+            {%- if shown >= max -%}{%- break -%}{%- endif -%}
+            {%- assign instock = false -%}
+            {%- for v in product.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}{%- assign instock = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+            {%- unless instock -%}{%- continue -%}{%- endunless -%}
+            {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
+            {%- render 'product-block', product: product, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+            {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- assign coll_count = coll_count | plus: 1 -%}
+            {%- assign m = coll_count | modulo: every -%}
+            {%- if m == 0 and shown < max -%}
+              {%- for lp in section.settings.product_list -%}
+                {%- assign key = ',' | append: lp.handle | append: ',' -%}
+                {%- if list_done contains key -%}{%- continue -%}{%- endif -%}
+                {%- assign instock = false -%}
+                {%- for v in lp.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}{%- assign instock = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+                {%- assign list_done = list_done | append: lp.handle | append: ',' -%}
+                {%- unless instock -%}{%- continue -%}{%- endunless -%}
+                {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
+                {%- render 'product-block', product: lp, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+                {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
+                {%- assign shown = shown | plus: 1 -%}
+                {%- break -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for lp in section.settings.product_list -%}
+            {%- if shown >= max -%}{%- break -%}{%- endif -%}
+            {%- assign key = ',' | append: lp.handle | append: ',' -%}
+            {%- if list_done contains key -%}{%- continue -%}{%- endif -%}
+            {%- assign instock = false -%}
+            {%- for v in lp.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}{%- assign instock = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+            {%- unless instock -%}{%- continue -%}{%- endunless -%}
+            {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
+            {%- render 'product-block', product: lp, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+            {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endfor -%}
+        {%- else -%}
         {%- liquid
           if section.settings.product_list == blank
             for i in (1..4)
@@ -70,6 +121,7 @@
             endfor
           endif
         -%}
+        {%- endif -%}
       </div>
     </div>
 
@@ -111,6 +163,30 @@
       "type": "product_list",
       "id": "product_list",
       "label": "Product list"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collectie (enkel op voorraad)",
+      "info": "Ingevuld: toont enkel producten met voorraad uit deze collectie, met de productlijst ertussen gemengd. Leeg: gewone productlijst."
+    },
+    {
+      "type": "range",
+      "id": "mix_every",
+      "label": "Product uit de lijst na elke ... stuks",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "Maximum aantal producten",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 12
     },
     {
       "type": "checkbox",
