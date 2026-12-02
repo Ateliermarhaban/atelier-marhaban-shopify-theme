@@ -1,1 +1,33 @@
-{"sections":{"main":{"type":"main-cart","blocks":{"subtotal-and-checkout":{"type":"subtotal-and-checkout","settings":{}}},"block_order":["subtotal-and-checkout"],"settings":{}}},"order":["main"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "subtotal-and-checkout": {
+          "type": "subtotal-and-checkout",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "subtotal-and-checkout"
+      ],
+      "settings": {
+        "empty_heading": "Je winkelmandje is leeg.",
+        "empty_button_text": "Naar de shop",
+        "empty_button_link": "shopify://pages/shop"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
