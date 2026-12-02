@@ -40,15 +40,15 @@
     "search": {
       "title": "Zoeken",
       "input_label": "Zoeken",
-      "placeholder": "Doorzoek onze winkel",
+      "placeholder": "Zoek in de shop",
       "submit": "Zoeken",
       "close": "Sluiten",
       "results_with_count": {
-        "one": "We hebben {{ count }} resultaat gevonden",
-        "other": "We hebben {{ count }} resultaten gevonden"
+        "one": "{{ count }} resultaat gevonden",
+        "other": "{{ count }} resultaten gevonden"
       },
       "no_results": "Geen resultaten gevonden voor \"{{ terms }}\".",
-      "no_results_without_terms": "Sorry, we hebben geen resultaten gevonden",
+      "no_results_without_terms": "Geen resultaten gevonden",
       "suggestions": "Suggesties",
       "pages": "Pagina’s",
       "view_all": "Alle zoekresultaten weergeven"
@@ -82,7 +82,7 @@
   "products": {
     "product": {
       "add_to_cart": "In winkelmandje",
-      "added_to_cart_with_link_html": "Toegevoegd aan je <a href=\"{{ cart_url }}\">Winkelwagen</a>",
+      "added_to_cart_with_link_html": "Toegevoegd aan je <a href=\"{{ cart_url }}\">winkelmandje</a>",
       "backorder": "Niet op voorraad, wel te bestellen. Atelier Marhaban bevestigt de levertermijn binnen enkele werkdagen.",
       "barcode": "Streepjescode:",
       "choose_a": "Kiezen",
@@ -170,7 +170,7 @@
     "header": {
       "account": "Account",
       "search": "Zoeken",
-      "cart": "Winkelwagen"
+      "cart": "Winkelmandje"
     },
     "footer": {
       "copyright_html": "&copy; {{ year }} <a href=\"{{ shop_url }}\">{{ shop_name }}</a>."
@@ -237,7 +237,7 @@
   "newsletter": {
     "label": "E-mailadres",
     "placeholder": "Je e-mailadres",
-    "button_label": "Abonneer",
+    "button_label": "Inschrijven",
     "success": "Bedankt voor je inschrijving."
   },
   "contact": {
@@ -290,7 +290,7 @@
       "taxes_and_shipping_at_checkout_html": "Belastingen, kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
       "taxes_included_shipping_at_checkout": "Inclusief belasting; verzendkosten en kortingen worden bij de checkout berekend.",
       "taxes_included_shipping_at_checkout_html": "Inclusief belasting. <a href=\"{{ link }}\">Verzending</a> en kortingen worden bij de checkout berekend.",
-      "update": "Winkelwagen bijwerken"
+      "update": "Winkelmandje bijwerken"
     },
     "items": {
       "product": "Product",
@@ -315,7 +315,7 @@
       "submit": "Bereken",
       "single_rate": "Er is één verzendtarief voor deze bestemming:",
       "multiple_rates": "Er zijn meerdere verzendtarieven voor deze bestemming:",
-      "no_rates": "Wij verzenden niet naar deze bestemming.",
+      "no_rates": "Atelier Marhaban verzendt niet naar deze bestemming.",
       "error": "Corrigeer de volgende fouten:"
     },
     "summary": {
@@ -411,7 +411,7 @@
       "email": "E-mailadres",
       "submit": "Indienen",
       "cancel": "Annuleren",
-      "success": "We hebben u een e-mail gestuurd met een link om uw wachtwoord bij te werken."
+      "success": "u een e-mail gestuurd met een link om uw wachtwoord bij te werken."
     },
     "register": {
       "title": "Een account aanmaken",
