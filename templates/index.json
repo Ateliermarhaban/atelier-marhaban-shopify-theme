@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "hero": {
       "type": "slideshow",
@@ -214,19 +215,19 @@
       "type": "product-list",
       "settings": {
         "title": "Klaar om te geven",
+        "collection": "geurkaarsen-1",
         "product_list": [
           "jamila-klein",
           "amara-klein",
           "kasbah-klein"
         ],
+        "mix_every": 3,
+        "max_products": 12,
         "show_vendor": false,
         "enable_carousel": true,
         "grid": 4,
         "color_scheme": "default",
-        "full_width": false,
-        "collection": "geurkaarsen-1",
-        "mix_every": 3,
-        "max_products": 12
+        "full_width": false
       }
     },
     "professionals": {
