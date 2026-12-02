@@ -110,7 +110,7 @@
           "settings": {
             "title": "Maten",
             "icon": "",
-            "content": "<p>20 cm hoog, 15 cm diameter.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
+            "content": "<p>20 cm hoog, 15 cm diameter, met een gaatje in de bodem.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -225,7 +225,7 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja, in email, mat email of tadelakt: gekalkt is niet waterbestendig. Zet de plant in een plastic kweekpotje zonder gaten, dan blijft het water in dat potje. Zonder plant is Kasbah een vaas voor droogbloemen of een pot voor keukengerei.</p>"
+            "answer": "<p>Ja. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic kweekpotje zonder gaten: dan blijft het water in dat potje. Kies voor een plant email, mat email of tadelakt: gekalkt is niet waterbestendig. Uitzonderlijk zit er een pot zonder gaatje tussen. Zonder plant is Kasbah een vaas voor droogbloemen of een pot voor keukengerei.</p>"
           }
         },
         "v2": {
@@ -296,7 +296,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email, mat email of tadelakt; gekalkt is niet waterbestendig. Zet de plant in een plastic kweekpotje zonder gaten.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic kweekpotje zonder gaten. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
