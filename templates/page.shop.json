@@ -91,9 +91,9 @@
             "enable_media": true,
             "image": "shopify://shop_images/jamila-klein-sfeer-02.jpg",
             "title": "Kleine potten",
-            "text": "<p>Op de schijf gedraaid in Marrakech, 15 cm hoog. Zes afwerkingen, tot dertien kleuren per afwerking.</p>",
+            "text": "<p>Jamila, Kasbah en Amara: op de schijf gedraaid in Marrakech, 15 tot 20 cm hoog.</p>",
             "button_label": "Bekijk de kleine potten",
-            "link": "shopify://products/jamila-klein"
+            "link": "shopify://collections/kleine-potten"
           }
         }
       },
