@@ -77,7 +77,7 @@
           }
         },
         "set_drie": {
-          "type": "richtext",
+          "type": "richtext", "disabled": true,
           "settings": {
             "richtext": "<p><strong>Drie Jamila's: € 49.</strong> Kies drie potjes in de kleuren die je wil. De korting komt er vanzelf bij in je winkelmandje.</p>",
             "icon": "",
@@ -98,7 +98,7 @@
           "settings": {
             "title": "Afwerkingen",
             "icon": "",
-            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Tadelakt:</strong> kalkpleister, gepolijst met een gladde steen en ingewreven met zwarte zeep op basis van olijfolie. Waterbestendig, niet vorstbestendig.<br><strong>Tadelakt naturel:</strong> tadelakt in de kleur van de kalk zelf.<br><strong>Gekalkt:</strong> matte kalkverf waarin de draailijnen zichtbaar blijven. Niet waterbestendig: voor droogbloemen of als object.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p>",
+            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Gestreept:</strong> wit glazuur met verticale strepen in één kleur, met het penseel gezet.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -110,7 +110,7 @@
           "settings": {
             "title": "Maten",
             "icon": "",
-            "content": "<p>15 cm hoog, 9 cm diameter, met een gaatje in de bodem.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
+            "content": "<p>18 cm hoog, 13 cm diameter.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -122,7 +122,7 @@
           "settings": {
             "title": "Onderhoud",
             "icon": "",
-            "content": "<p><strong>Email:</strong> afnemen met een vochtige doek.<br><strong>Tadelakt:</strong> afstoffen met een droge doek. Een vlek haal je weg met een vochtige doek en een beetje zwarte zeep. Geen ontvetter of schuurmiddel.<br><strong>Gekalkt en naturel:</strong> enkel droog afstoffen.</p>",
+            "content": "<p><strong>Email:</strong> afnemen met een vochtige doek.<br><strong>Naturel:</strong> enkel droog afstoffen.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -188,7 +188,7 @@
       }
     },
     "samen": {
-      "type": "image-with-text",
+      "type": "image-with-text", "disabled": true,
       "blocks": {
         "kop": {
           "type": "heading",
@@ -200,7 +200,7 @@
         "tekst": {
           "type": "text",
           "settings": {
-            "text": "<p>Jamila staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
+            "text": "<p>Amara Staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
             "enlarge_text": false
           }
         }
@@ -225,28 +225,28 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic potje zonder gaten, van hoogstens 7 cm breed: dan blijft het water in dat potje. Kies voor een plant email, mat email of tadelakt: gekalkt is niet waterbestendig. Zonder plant is Jamila een vaasje voor droogbloemen of een houder voor potloden.</p>"
+            "answer": "<p>Ja, in email of mat email. Zet de plant in een plastic kweekpotje zonder gaten, dan blijft het water in dat potje. Naturel witte klei neemt vocht op. Zonder plant is Amara een vaas voor droogbloemen of een korte tak.</p>"
           }
         },
         "v2": {
           "type": "question",
           "settings": {
-            "title": "Mag Jamila buiten staan?",
-            "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Tadelakt, gekalkt en naturel horen binnen.</p>"
+            "title": "Mag Amara buiten staan?",
+            "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Naturel witte klei hoort binnen.</p>"
           }
         },
         "v3": {
           "type": "question",
           "settings": {
             "title": "Ziet mijn pot er precies zo uit als op de foto?",
-            "answer": "<p>Elke kleur is apart gefotografeerd, met de witbalans afgesteld op een witte kaart. Toch verschilt elke pot licht: de draailijnen, een vingerafdruk in het glazuur, een nuance in de kleur. Ook een scherm toont kleuren nooit helemaal juist.</p>"
+            "answer": "<p>Elke kleur is apart gefotografeerd, met de witbalans afgesteld op een wit blad. Toch verschilt elke pot licht: de draailijnen, een penseelstreek, een nuance in de kleur. Ook een scherm toont kleuren nooit helemaal juist.</p>"
           }
         },
         "v4": {
           "type": "question",
           "settings": {
-            "title": "Waarom zijn er per kleur maar enkele stuks?",
-            "answer": "<p>Jamila S komt uit een vroegere reeks. De kleuren worden niet opnieuw gemaakt. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
+            "title": "Waarom is er per kleur maar één stuk?",
+            "answer": "<p>Amara S komt uit een vroegere reeks. Van de meeste kleuren is er nog één pot. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
           }
         },
         "v5": {
@@ -274,7 +274,7 @@
       ],
       "name": "Veelgestelde vragen",
       "settings": {
-        "title": "Vragen over Jamila"
+        "title": "Vragen over Amara"
       }
     },
     "kaarsen": {
@@ -296,7 +296,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic potje zonder gaten van hoogstens 7 cm breed. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Amara S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email of mat email. Zet de plant in een plastic kweekpotje zonder gaten. Naturel witte klei neemt vocht op.\"}},{\"@type\":\"Question\",\"name\":\"Mag Amara S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Amara S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"18 cm hoog en 13 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
