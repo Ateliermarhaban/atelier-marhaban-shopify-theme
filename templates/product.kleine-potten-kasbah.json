@@ -79,7 +79,7 @@
         "set_drie": {
           "type": "richtext",
           "settings": {
-            "richtext": "<p><strong>Drie Kasbah's: € 109.</strong> Kies drie potjes in de kleuren die je wil. De korting komt er vanzelf bij in je winkelmandje.</p>",
+            "richtext": "<p><strong>Drie Kasbah's: € 109.</strong> Kies drie potjes in de kleuren die je wil. Mengen kan ook, met <a href=\"/products/jamila-klein\">Jamila</a> of <a href=\"/products/amara-klein\">Amara</a>: per drie potten € 8 korting. De korting komt er vanzelf bij in je winkelmandje.</p>",
             "icon": "",
             "icon_size": "small",
             "enable_box": true,
