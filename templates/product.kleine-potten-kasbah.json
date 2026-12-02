@@ -117,8 +117,7 @@
             "show_in_quickbuy": false
           }
         },
-        "tab_onderhoud": {
-          "type": "accordion",
+        "tab_onderhoud": { "type": "accordion", "disabled": true,
           "settings": {
             "title": "Onderhoud",
             "icon": "",
@@ -235,8 +234,7 @@
             "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Tadelakt, gekalkt en naturel horen binnen.</p>"
           }
         },
-        "v3": {
-          "type": "question",
+        "v3": { "type": "question", "disabled": true,
           "settings": {
             "title": "Ziet mijn pot er precies zo uit als op de foto?",
             "answer": "<p>Elke kleur is apart gefotografeerd, met de witbalans afgesteld op een witte kaart. Toch verschilt elke pot licht: de draailijnen, een vingerafdruk in het glazuur, een nuance in de kleur. Ook een scherm toont kleuren nooit helemaal juist.</p>"
@@ -249,8 +247,7 @@
             "answer": "<p>Kasbah S komt uit een vroegere reeks. Per kleur zijn er nog enkele stuks. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
           }
         },
-        "v5": {
-          "type": "question",
+        "v5": { "type": "question", "disabled": true,
           "settings": {
             "title": "Kan ik ze eerst zien?",
             "answer": "<p>Ja, in de showroom in Lievegem, op afspraak. <a href=\"/afspraak\">Maak een afspraak</a>.</p>"
