@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "localization": {
@@ -275,8 +284,8 @@
     "general": {
       "title": "Uw winkelwagen",
       "backorder": "Niet op voorraad, wel te bestellen. Atelier Marhaban bevestigt de levertermijn binnen enkele werkdagen.",
-      "free_shipping": "Uw bestelling komt in aanmerking voor gratis verzending!",
-      "free_shipping_deficit_html": "Spendeer <strong>{{ amount }}</strong> voor <strong>gratis verzending</strong>!",
+      "free_shipping": "Je bestelling wordt gratis verzonden.",
+      "free_shipping_deficit_html": "Nog <strong>{{ amount }}</strong> tot gratis verzending.",
       "taxes_and_shipping_at_checkout": "Belastingen, kortingen en verzending worden bij de checkout berekend.",
       "taxes_and_shipping_at_checkout_html": "Belastingen, kortingen en <a href=\"{{ link }}\">verzending</a> worden bij de checkout berekend.",
       "taxes_included_shipping_at_checkout": "Inclusief belasting; verzendkosten en kortingen worden bij de checkout berekend.",
