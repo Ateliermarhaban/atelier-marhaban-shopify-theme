@@ -39,7 +39,7 @@
             {%- for v in product.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}{%- assign instock = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
             {%- unless instock -%}{%- continue -%}{%- endunless -%}
             {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
-            {%- render 'product-block', product: product, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+            {%- render 'product-block', product: product, custom_aspect_ratio: 0.97, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
             {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
             {%- assign coll_count = coll_count | plus: 1 -%}
@@ -53,7 +53,7 @@
                 {%- assign list_done = list_done | append: lp.handle | append: ',' -%}
                 {%- unless instock -%}{%- continue -%}{%- endunless -%}
                 {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
-                {%- render 'product-block', product: lp, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+                {%- render 'product-block', product: lp, custom_aspect_ratio: 0.97, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
                 {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
                 {%- assign shown = shown | plus: 1 -%}
                 {%- break -%}
@@ -68,7 +68,7 @@
             {%- for v in lp.variants -%}{%- if v.inventory_management == 'shopify' and v.inventory_quantity > 0 -%}{%- assign instock = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
             {%- unless instock -%}{%- continue -%}{%- endunless -%}
             {%- if section.settings.enable_carousel -%}<div class="slider__item">{%- endif -%}
-            {%- render 'product-block', product: lp, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
+            {%- render 'product-block', product: lp, custom_aspect_ratio: 0.97, no_swiping: section.settings.enable_carousel, no_quick_buy_markup: section.settings.enable_carousel -%}
             {%- if section.settings.enable_carousel -%}</div>{%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
           {%- endfor -%}
