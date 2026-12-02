@@ -198,13 +198,13 @@
       <div class="cart-item__item-discounts">
         <ul class="cart-discount-list">
         {% for discount_allocation in item.line_level_discount_allocations %}
-          <li class="cart-discount cart-discount--inline">
+          {% if discount_allocation.amount > 0 %}<li class="cart-discount cart-discount--inline">
             <span class="cart-discount__label">
                 <span class="cart-discount__icon">{% render 'icon-label' %}</span>
                 <span class="cart-discount__title">{{ discount_allocation.discount_application.title | escape_once }}</span>
             </span>
             <span class="cart-discount__amount theme-money">{{ discount_allocation.amount | money }}</span>
-          </li>
+          </li>{% endif %}
         {% endfor %}
         </ul>
       </div>
