@@ -96,9 +96,9 @@
         "tab_afwerkingen": {
           "type": "accordion",
           "settings": {
-            "title": "Afwerkingen",
+            "title": "Afwerkingen en onderhoud",
             "icon": "",
-            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Gestreept:</strong> wit glazuur met verticale strepen in één kleur, met het penseel gezet.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p>",
+            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Gestreept:</strong> wit glazuur met verticale strepen in één kleur, met het penseel gezet.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p><p><strong>Onderhoud.</strong> Email: afnemen met een vochtige doek. Naturel: enkel droog afstoffen.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -117,8 +117,7 @@
             "show_in_quickbuy": false
           }
         },
-        "tab_onderhoud": {
-          "type": "accordion",
+        "tab_onderhoud": { "type": "accordion", "disabled": true,
           "settings": {
             "title": "Onderhoud",
             "icon": "",
@@ -225,7 +224,7 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja, in email of mat email. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic kweekpotje zonder gaten: dan blijft het water in dat potje. Uitzonderlijk zit er een pot zonder gaatje tussen. Naturel witte klei neemt vocht op. Zonder plant is Amara een vaas voor droogbloemen of een korte tak.</p>"
+            "answer": "<p>Ja. Er zit een gaatje in de bodem, dus zet er binnen een schoteltje onder. Kies email of mat email: naturel witte klei neemt vocht op. Wil je er een passend kweekpotje bij? Zet het in de opmerking bij je bestelling: gratis, zolang de voorraad strekt.</p>"
           }
         },
         "v2": {
@@ -235,8 +234,7 @@
             "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Naturel witte klei hoort binnen.</p>"
           }
         },
-        "v3": {
-          "type": "question",
+        "v3": { "type": "question", "disabled": true,
           "settings": {
             "title": "Ziet mijn pot er precies zo uit als op de foto?",
             "answer": "<p>Elke kleur is apart gefotografeerd, met de witbalans afgesteld op een wit blad. Toch verschilt elke pot licht: de draailijnen, een penseelstreek, een nuance in de kleur. Ook een scherm toont kleuren nooit helemaal juist.</p>"
@@ -249,8 +247,7 @@
             "answer": "<p>Amara S komt uit een vroegere reeks. Van de meeste kleuren is er nog één pot. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
           }
         },
-        "v5": {
-          "type": "question",
+        "v5": { "type": "question", "disabled": true,
           "settings": {
             "title": "Kan ik ze eerst zien?",
             "answer": "<p>Ja, in de showroom in Lievegem, op afspraak. <a href=\"/afspraak\">Maak een afspraak</a>.</p>"
@@ -296,7 +293,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Amara S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email of mat email. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic kweekpotje zonder gaten. Naturel witte klei neemt vocht op.\"}},{\"@type\":\"Question\",\"name\":\"Mag Amara S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Amara S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"18 cm hoog en 13 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Amara S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email of mat email. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Naturel witte klei neemt vocht op.\"}},{\"@type\":\"Question\",\"name\":\"Mag Amara S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Amara S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"18 cm hoog en 13 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
