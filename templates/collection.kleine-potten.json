@@ -11,6 +11,9 @@
   "sections": {
     "main": {
       "type": "main-collection",
+      "custom_css": [
+        ".product-grid { max-width: 900px; margin-left: auto; margin-right: auto; }"
+      ],
       "settings": {
         "show_title": false,
         "show_image_behind_heading": false,
