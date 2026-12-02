@@ -77,7 +77,7 @@
           }
         },
         "set_drie": {
-          "type": "richtext",
+          "type": "richtext", "disabled": true,
           "settings": {
             "richtext": "<p><strong>Drie Jamila's: € 49.</strong> Kies drie potjes in de kleuren die je wil. De korting komt er vanzelf bij in je winkelmandje.</p>",
             "icon": "",
@@ -110,7 +110,7 @@
           "settings": {
             "title": "Maten",
             "icon": "",
-            "content": "<p>15 cm hoog, 9 cm diameter, met een gaatje in de bodem.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
+            "content": "<p>20 cm hoog, 15 cm diameter.</p><p>Elke pot is met de hand gedraaid: maten zijn bij benadering.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -188,7 +188,7 @@
       }
     },
     "samen": {
-      "type": "image-with-text",
+      "type": "image-with-text", "disabled": true,
       "blocks": {
         "kop": {
           "type": "heading",
@@ -200,7 +200,7 @@
         "tekst": {
           "type": "text",
           "settings": {
-            "text": "<p>Jamila staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
+            "text": "<p>Kasbah Staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
             "enlarge_text": false
           }
         }
@@ -225,13 +225,13 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic potje zonder gaten, van hoogstens 7 cm breed: dan blijft het water in dat potje. Kies voor een plant email, mat email of tadelakt: gekalkt is niet waterbestendig. Zonder plant is Jamila een vaasje voor droogbloemen of een houder voor potloden.</p>"
+            "answer": "<p>Ja, in email, mat email of tadelakt: gekalkt is niet waterbestendig. Zet de plant in een plastic kweekpotje zonder gaten, dan blijft het water in dat potje. Zonder plant is Kasbah een vaas voor droogbloemen of een pot voor keukengerei.</p>"
           }
         },
         "v2": {
           "type": "question",
           "settings": {
-            "title": "Mag Jamila buiten staan?",
+            "title": "Mag Kasbah buiten staan?",
             "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Tadelakt, gekalkt en naturel horen binnen.</p>"
           }
         },
@@ -246,7 +246,7 @@
           "type": "question",
           "settings": {
             "title": "Waarom zijn er per kleur maar enkele stuks?",
-            "answer": "<p>Jamila S komt uit een vroegere reeks. De kleuren worden niet opnieuw gemaakt. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
+            "answer": "<p>Kasbah S komt uit een vroegere reeks. Per kleur zijn er nog enkele stuks. Is een kleur op, dan verdwijnt ze van deze pagina.</p>"
           }
         },
         "v5": {
@@ -274,7 +274,7 @@
       ],
       "name": "Veelgestelde vragen",
       "settings": {
-        "title": "Vragen over Jamila"
+        "title": "Vragen over Kasbah"
       }
     },
     "kaarsen": {
@@ -296,7 +296,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic potje zonder gaten van hoogstens 7 cm breed. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, in email, mat email of tadelakt; gekalkt is niet waterbestendig. Zet de plant in een plastic kweekpotje zonder gaten.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
