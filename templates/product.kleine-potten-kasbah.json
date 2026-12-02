@@ -96,9 +96,9 @@
         "tab_afwerkingen": {
           "type": "accordion",
           "settings": {
-            "title": "Afwerkingen",
+            "title": "Afwerkingen en onderhoud",
             "icon": "",
-            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Tadelakt:</strong> kalkpleister, gepolijst met een gladde steen en ingewreven met zwarte zeep op basis van olijfolie. Waterbestendig, niet vorstbestendig.<br><strong>Tadelakt naturel:</strong> tadelakt in de kleur van de kalk zelf.<br><strong>Gekalkt:</strong> matte kalkverf waarin de draailijnen zichtbaar blijven. Niet waterbestendig: voor droogbloemen of als object.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p>",
+            "content": "<p><strong>Geëmailleerd:</strong> glanzend glazuur, waterbestendig.<br><strong>Mat geëmailleerd:</strong> hetzelfde glazuur met een mat oppervlak, waterbestendig.<br><strong>Tadelakt:</strong> kalkpleister, gepolijst met een gladde steen en ingewreven met zwarte zeep op basis van olijfolie. Waterbestendig, niet vorstbestendig.<br><strong>Tadelakt naturel:</strong> tadelakt in de kleur van de kalk zelf.<br><strong>Gekalkt:</strong> matte kalkverf waarin de draailijnen zichtbaar blijven. Niet waterbestendig: voor droogbloemen of als object.<br><strong>Naturel witte klei:</strong> de klei zonder afwerking. Neemt vocht op.</p><p><strong>Onderhoud.</strong> Email: afnemen met een vochtige doek. Tadelakt: droog afstoffen; een vlek haal je weg met een vochtige doek en een beetje zwarte zeep. Gekalkt en naturel: enkel droog afstoffen.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -225,7 +225,7 @@
           "type": "question",
           "settings": {
             "title": "Kan ik er een plant in zetten?",
-            "answer": "<p>Ja. Er zit een gaatje in de bodem, zodat overtollig water weg kan. Binnen zet je er een schoteltje of een vilten onderlegger onder. Of je zet de plant in een plastic kweekpotje zonder gaten: dan blijft het water in dat potje. Kies voor een plant email, mat email of tadelakt: gekalkt is niet waterbestendig. Uitzonderlijk zit er een pot zonder gaatje tussen. Zonder plant is Kasbah een vaas voor droogbloemen of een pot voor keukengerei.</p>"
+            "answer": "<p>Ja. Er zit een gaatje in de bodem, dus zet er binnen een schoteltje onder. Kies email, mat email of tadelakt: gekalkt is niet waterbestendig. Wil je er een passend kweekpotje bij? Zet het in de opmerking bij je bestelling: gratis, zolang de voorraad strekt.</p>"
           }
         },
         "v2": {
@@ -296,7 +296,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder, of zet de plant in een plastic kweekpotje zonder gaten. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
