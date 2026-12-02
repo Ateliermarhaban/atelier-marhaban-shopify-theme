@@ -6,6 +6,15 @@
     endif
   endfor
   assign am_rest = am_pots | modulo: 3
+  assign am_pallet = false
+  assign am_ship_total = 0
+  for item in cart.items
+    if item.product.type == 'Zellige' or item.product.type == 'Bejmat'
+      assign am_pallet = true
+    elsif item.product.type != 'Staal' and item.product.handle != 'cadeaubon-per-post'
+      assign am_ship_total = am_ship_total | plus: item.final_line_price
+    endif
+  endfor
   assign am_today = 'now' | date: '%Y%m%d' | plus: 0
   assign all_amounts = settings.free_shipping_amounts | newline_to_br | strip_newlines | split: '<br />'
   assign current_amount = false
@@ -19,9 +28,12 @@
       break
     endif
   endfor
+  if am_pallet
+    assign current_amount = false
+  endif
   if current_amount
-    assign free_shipping_progress = 1.0 | times: cart.total_price | divided_by: current_amount.last | at_least: 0 | at_most: 1
-    assign free_shipping_difference = current_amount.last | minus: cart.total_price | at_least: 0 | money
+    assign free_shipping_progress = 1.0 | times: am_ship_total | divided_by: current_amount.last | at_least: 0 | at_most: 1
+    assign free_shipping_difference = current_amount.last | minus: am_ship_total | at_least: 0 | money
   endif
 
   if free_shipping_progress < 1
@@ -34,7 +46,7 @@
   <div class="free-shipping-bar{% if cart.items == empty %} free-shipping-bar--no-cart{% endif %}"
       style="--free-shipping-progress: {{ free_shipping_progress }}; --free-shipping-bar-color: {{ bar_col }}"
       data-free-shipping-progress="{{ free_shipping_progress | replace: '1.0', '1' }}"
-      data-free-shipping-current-cart="{{ cart.total_price }}"
+      data-free-shipping-current-cart="{{ am_ship_total }}"
       data-free-shipping-amount="{{ current_amount.last }}"
       data-merge-attributes="free-shipping">
     <div class="free-shipping-bar__message free-shipping-bar__message--no" data-merge="free-shipping-not-met-text">{{ 'cart.general.free_shipping_deficit_html' | t: amount: free_shipping_difference }}</div>
