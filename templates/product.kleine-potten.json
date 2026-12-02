@@ -231,7 +231,7 @@
           "type": "question",
           "settings": {
             "title": "Mag Jamila buiten staan?",
-            "answer": "<p>In de zomer, in email of mat email. Of deze potten vorst verdragen, is nog niet getest: zet ze in de winter binnen. Tadelakt, gekalkt en naturel horen binnen.</p>"
+            "answer": "<p>In de zomer, in email of mat email. Zet ze in de winter binnen. Tadelakt, gekalkt en naturel horen binnen.</p>"
           }
         },
         "v3": { "type": "question", "disabled": true,
@@ -293,7 +293,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. Vorstbestendigheid is niet getest: in de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. In de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
       }
     }
   },
