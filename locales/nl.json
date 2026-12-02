@@ -82,7 +82,7 @@
   "products": {
     "product": {
       "add_to_cart": "In winkelmandje",
-      "added_to_cart_with_link_html": "Toegevoegd aan uw <a href=\"{{ cart_url }}\">Winkelwagen</a>",
+      "added_to_cart_with_link_html": "Toegevoegd aan je <a href=\"{{ cart_url }}\">Winkelwagen</a>",
       "backorder": "Niet op voorraad, wel te bestellen. Atelier Marhaban bevestigt de levertermijn binnen enkele werkdagen.",
       "barcode": "Streepjescode:",
       "choose_a": "Kiezen",
@@ -132,7 +132,7 @@
       "value_reduction_html": "{{ amount }} korting",
       "vendor": "Door",
       "view_details": "Details weergeven",
-      "xr_button": "Bekijk in uw ruimte"
+      "xr_button": "Bekijk in je ruimte"
     },
     "filtering": {
       "title": "Filters",
@@ -211,7 +211,7 @@
   "templates": {
     "404": {
       "title": "Pagina niet gevonden",
-      "subtext": "Sorry, de door u opgevraagde pagina bestaat niet.",
+      "subtext": "Deze pagina bestaat niet of is verhuisd.",
       "link": "Terug naar homepagina"
     },
     "password": {
@@ -228,17 +228,17 @@
       },
       "signup_form": {
         "email_label": "E-mailadres",
-        "email_placeholder": "Uw e-mailadres",
+        "email_placeholder": "Je e-mailadres",
         "submit": "Indienen",
-        "success": "Bedankt voor uw interesse. We houden u zeker op de hoogte."
+        "success": "Bedankt voor je interesse. Je hoort het zodra er nieuws is."
       }
     }
   },
   "newsletter": {
     "label": "E-mailadres",
-    "placeholder": "Uw e-mailadres",
+    "placeholder": "Je e-mailadres",
     "button_label": "Abonneer",
-    "success": "Bedankt voor uw inschrijving."
+    "success": "Bedankt voor je inschrijving."
   },
   "contact": {
     "form": {
@@ -247,7 +247,7 @@
       "phone": "Telefoonnummer",
       "message": "Bericht",
       "send": "Verzenden",
-      "post_success": "Bedankt dat u contact met ons hebt opgenomen. We komen zo snel mogelijk bij u terug.",
+      "post_success": "Bedankt voor je bericht. Je krijgt zo snel mogelijk antwoord.",
       "error_heading": "Corrigeer de volgende fouten:"
     }
   },
@@ -282,7 +282,7 @@
   },
   "cart": {
     "general": {
-      "title": "Uw winkelwagen",
+      "title": "Je winkelmandje",
       "backorder": "Niet op voorraad, wel te bestellen. Atelier Marhaban bevestigt de levertermijn binnen enkele werkdagen.",
       "free_shipping": "Je bestelling wordt gratis verzonden.",
       "free_shipping_deficit_html": "Nog <strong>{{ amount }}</strong> tot gratis verzending.",
@@ -300,7 +300,7 @@
       "price": "Prijs",
       "remove": "Verwijderen",
       "total": "Subtotaal",
-      "quantity_error": "U kunt slechts {{ quantity }} van dit artikel aan uw winkelwagen toevoegen."
+      "quantity_error": "Je kan maar {{ quantity }} stuks hiervan in je winkelmandje leggen."
     },
     "note": {
       "label": "Bestelnotitie"
@@ -325,7 +325,7 @@
     },
     "terms": {
       "agreement_html": "Ik ga akkoord met de <a href=\"{{ terms_url }}\" target=\"_blank\">voorwaarden en het restitutiebeleid</a>",
-      "confirmation": "U moet akkoord gaan met de voorwaarden voordat u verdergaat."
+      "confirmation": "Ga eerst akkoord met de voorwaarden."
     }
   },
   "customer": {
@@ -433,8 +433,8 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Hier is uw {{ value }} cadeaubon voor {{ shop }}!",
-      "subtext": "Hier is uw cadeaubon!",
+      "title": "Hier is je {{ value }} cadeaubon voor {{ shop }}!",
+      "subtext": "Hier is je cadeaubon.",
       "expired": "Verloopt op {{ expiry }}",
       "remaining_html": "{{ balance }} over",
       "qr_image_alt": "QR-code — scan om cadeaubon te verzilveren",
