@@ -33,7 +33,7 @@
             {%- endif -%}
             {%- assign shown = shown | plus: 1 -%}
             {%- assign img = v.featured_media.preview_image | default: p.featured_media.preview_image -%}
-            <li class="am-kog__card{% if shown > limit %} is-extra{% endif %}" style="order: {{ shown }}">
+            <li class="am-kog__card{% if shown > limit %} is-extra{% endif %}" style="order: {{ shown | times: 10 }}">
               <a href="{{ v.url }}" class="am-kog__link">
                 <div class="am-kog__img">
                   {%- if img -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 16vw, 33vw', alt: p.title }}{%- endif -%}
@@ -58,13 +58,20 @@
       {%- endfor -%}
     {%- endfor -%}
     {%- comment -%} Verkochte stukken (variant-metafield custom.verkocht, voorraad 0): achteraan het zichtbare deel, met label {%- endcomment -%}
-    {%- assign sold_order = shown | at_most: limit -%}
+    {%- comment -%} Alleen modellen zonder enig stuk op voorraad; tussen de stockkaarten gemengd. {%- endcomment -%}
+    {%- assign vis = shown | at_most: limit -%}
+    {%- assign nsold = 0 -%}
+    {%- for p in src.products -%}{%- if p.available -%}{%- continue -%}{%- endif -%}{%- for v in p.variants -%}{%- if v.metafields.custom.verkocht.value == true and v.inventory_quantity <= 0 -%}{%- assign nsold = nsold | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- assign sj = 0 -%}
     {%- for p in src.products -%}
+      {%- if p.available -%}{%- continue -%}{%- endif -%}
       {%- for v in p.variants -%}
         {%- unless v.metafields.custom.verkocht.value == true -%}{%- continue -%}{%- endunless -%}
         {%- if v.inventory_quantity > 0 -%}{%- continue -%}{%- endif -%}
         {%- assign img = v.featured_media.preview_image | default: p.featured_media.preview_image -%}
-        <li class="am-kog__card is-sold" style="order: {{ sold_order }}">
+        {%- assign sj = sj | plus: 1 -%}
+        {%- assign sk = sj | times: vis | plus: nsold | minus: 1 | divided_by: nsold -%}
+        <li class="am-kog__card is-sold" style="order: {{ sk | times: 10 | plus: 5 }}">
           <a href="{{ p.url }}" class="am-kog__link">
             <div class="am-kog__img">
               {%- if img -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 990px) 16vw, 33vw', alt: p.title }}{%- endif -%}
@@ -120,7 +127,7 @@
     { "type": "range", "id": "limit", "label": "Aantal stukken eerst tonen", "min": 6, "max": 48, "step": 6, "default": 12 },
     { "type": "text", "id": "more_label", "label": "Knop meer tonen ([n] = aantal)", "default": "Toon alle [n] stukken" },
     { "type": "text", "id": "sold_label", "label": "Label verkochte stukken", "default": "Verkocht", "info": "Varianten met het metafield Verkocht aan en voorraad 0" },
-    { "type": "text", "id": "empty_text", "label": "Tekst als niets op voorraad is", "default": "Alles op voorraad is de deur uit. Elke kaars blijft te bestellen." }
+    { "type": "text", "id": "empty_text", "label": "Tekst als niets op voorraad is", "default": "Alles op voorraad is de deur uit." }
   ],
   "presets": [{ "name": "Kaarsen op voorraad" }]
 }
