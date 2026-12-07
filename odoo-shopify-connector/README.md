@@ -135,3 +135,13 @@ scripts/        test-connection, register-webhooks
 Dockerfile      container-image voor deploy
 render.yaml     Render blueprint (1-klik deploy, altijd-aan + schijf)
 ```
+
+## Faire-bestellingen (sinds 7/12/2026)
+
+Shopify-orders met bron `faire` worden niet meer als voorraadaanpassing afgeboekt.
+De sync maakt in Odoo een bevestigde verkooporder met referentie `Faire #<nummer>`
+(`src/faire.js`). De stock gaat eruit bij het valideren van de levering (WH/OUT).
+Elke run controleert de sync de Faire-orders: geleverd anders dan besteld geeft een
+to-do "aanpassen in Faire" (label `faire-afwijking`), een levering die 2 dagen
+openstaat een to-do "valideren" (label `faire-levering-herinnerd`), zoals besteld
+het label `faire-gecontroleerd`. Faire-orders krijgen nooit een factuur van de sync.

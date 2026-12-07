@@ -11,6 +11,7 @@ import * as shopify from './shopify.js';
 import { config } from './config.js';
 import { syncCustomers } from './customers.js';
 import { syncInvoices } from './invoices.js';
+import { isFaireOrder, faireRef, createFaireSaleOrder, checkFaireOrders } from './faire.js';
 
 function log(...args) {
   console.log(new Date().toISOString(), ...args);
@@ -47,6 +48,22 @@ async function shopifyToOdoo() {
     if (!config.service.dryRun) {
       await shopify.tagOrderSynced(order, SYNCED_TAG);
       order.tags = [order.tags, SYNCED_TAG].filter(Boolean).join(', ');
+    }
+    // Faire-bestellingen: verkooporder in Odoo in plaats van een voorraadaanpassing.
+    // De stock gaat eruit wanneer Thomas de levering valideert (zie faire.js).
+    if (isFaireOrder(order)) {
+      if (config.service.dryRun) {
+        log(`[faire][DRY] ${faireRef(order)}: zou verkooporder maken met ${(order.line_items || []).map((i) => `${i.sku} x${i.quantity}`).join(', ')}.`);
+        continue;
+      }
+      try {
+        const so = await createFaireSaleOrder(order);
+        log(`[faire] ${faireRef(order)}: verkooporder ${so.name} ${so.created ? 'aangemaakt en bevestigd' : 'bestond al'}.`);
+      } catch (err) {
+        await shopify.tagOrderSynced(order, ERROR_TAG);
+        log(`::warning::[faire] ${faireRef(order)}: verkooporder NIET aangemaakt (${err.message}). Label '${ERROR_TAG}', met de hand in Odoo zetten.`);
+      }
+      continue;
     }
     let allOk = true;
     for (const item of order.line_items || []) {
@@ -130,6 +147,12 @@ async function main() {
   // Eerst verkopen in Odoo boeken, daarna de beschikbaarheid terug naar Shopify.
   await shopifyToOdoo();
   await odooToShopify();
+  // Faire: geleverd = besteld? Leveringen die blijven openstaan?
+  try {
+    await checkFaireOrders();
+  } catch (err) {
+    log('[faire] FOUT bij de controle:', err.message);
+  }
   // Klant-/adressynchronisatie (beide richtingen, alleen nieuwe).
   if (config.service.syncCustomers) {
     try {

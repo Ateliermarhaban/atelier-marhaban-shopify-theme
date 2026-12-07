@@ -22,6 +22,7 @@
 // Geen voorraadbeweging: die is al verwerkt door de voorraadsync.
 
 import * as odoo from './odoo.js';
+import { isFaireOrder } from './faire.js';
 import * as shopify from './shopify.js';
 import { config } from './config.js';
 import { parseBeNumber, extractVatFromText } from './vat.js';
@@ -286,6 +287,8 @@ export async function syncInvoices() {
 
   for (const order of orders) {
     if (SKIP_ORDER_NAMES.has(order.name)) continue;
+    // Faire factureert zelf op naam van TJM: nooit een factuur van de sync.
+    if (isFaireOrder(order)) continue;
     let info;
     try {
       info = await vatInfoFor(order);
