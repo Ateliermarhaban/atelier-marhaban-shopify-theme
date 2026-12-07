@@ -111,7 +111,7 @@ export async function createFaireSaleOrder(order) {
     client_order_ref: ref,
     origin: ref,
     user_id: THOMAS_USER_ID,
-    note: 'Faire-bestelling. Faire factureert de winkel. Neemt de klant een vervanger, pas dan de levering hier aan en de bestelling in Faire (Wijziging aanvragen).',
+    note: 'Faire-bestelling. Faire factureert de winkel. Neemt de klant een vervanger, pas dan de levering hier aan en de bestelling in Faire (verzendlabel annuleren, dan Bewerken).',
     order_line: lines,
   }]);
   try {
@@ -236,7 +236,7 @@ export async function checkFaireOrders() {
     if (!config.service.dryRun) {
       const items = diffs.map((d) => `<li>${d.product}: besteld ${d.besteld}, geleverd ${d.geleverd}</li>`).join('');
       await todo(so.id, `${so.client_order_ref} aanpassen in Faire`,
-        `<p>Er is iets anders geleverd dan in Faire besteld. Pas de bestelling in Faire aan via "Wijziging aanvragen", zodat factuur en uitbetaling kloppen.</p><ul>${items}</ul>`);
+        `<p>Er is iets anders geleverd dan in Faire besteld. Pas de bestelling in Faire aan: verzendlabel annuleren, dan Bewerken, het stuk vervangen en een nieuw label maken. Zo kloppen factuur en uitbetaling.</p><ul>${items}</ul>`);
       await addTag(so.id, TAG_AFWIJKING);
     }
   }
