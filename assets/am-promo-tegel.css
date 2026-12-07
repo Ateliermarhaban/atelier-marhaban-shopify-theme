@@ -1,0 +1,8 @@
+.am-promo { display: flex; }
+.am-promo__inner { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 0.6em; width: 100%; min-height: 100%; aspect-ratio: 4 / 5; padding: 2em 1.5em; background: var(--am-promo-bg); color: var(--am-promo-tekst); text-decoration: none; box-sizing: border-box; }
+a.am-promo__inner:hover .am-promo__knop { text-decoration-thickness: 2px; }
+.am-promo__boven { margin: 0; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; }
+.am-promo__titel { margin: 0; font-family: var(--heading-font-family, inherit); font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.2; color: inherit; }
+.am-promo__tekst, .am-promo__tekst p { margin: 0; font-size: 0.95em; line-height: 1.5; color: inherit; }
+.am-promo__knop { margin-top: 0.4em; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 767px) { .am-promo__inner { padding: 1.25em 0.9em; } .am-promo__tekst { font-size: 0.85em; } }

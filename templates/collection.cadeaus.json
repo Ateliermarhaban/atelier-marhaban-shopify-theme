@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "custom_css": [
+        ".product-grid { max-width: 900px; margin-left: auto; margin-right: auto; }"
+      ],
+      "settings": {
+        "show_title": true,
+        "show_image_behind_heading": false,
+        "heading_image_height": "medium",
+        "overlay_style": "shadow",
+        "coll_desc_pos": "above",
+        "coll_num_per_page_int": 16,
+        "grid": 3,
+        "show_vendor": false,
+        "show_total": false,
+        "enable_filtering": false,
+        "collapse_tag_sidebar_by_default": true,
+        "collapse_filters_method": "none",
+        "show_filter_counts": false,
+        "filter_two_columns": false,
+        "button_grid_filter_name": "Size,Taille,Größe",
+        "auto_apply_hide_unavailable": false,
+        "enable_sticky_filter": true,
+        "show_sort": false,
+        "sort_show_featured": false,
+        "sort_show_best": true,
+        "sort_show_alpha": true,
+        "sort_show_price": true,
+        "sort_show_date": true,
+        "related_collections": [],
+        "related_collections_style": "buttons",
+        "rel_coll_gall_aspect_ratio": "1",
+        "image_position": "center center",
+        "rel_coll_gall_enable_margin": true,
+        "rel_coll_gall_full_width": false,
+        "rel_coll_gall_overlay_style": "shadow",
+        "rel_coll_gall_text_alignment": "center center",
+        "rel_coll_grid_mobile": "2"
+      },
+      "blocks": {
+        "promo_kaarsen": {
+          "type": "promo",
+          "settings": {
+            "na_product": 2,
+            "bovenregel": "Tot 23 december",
+            "titel": "Geurkaarsen gratis verstuurd",
+            "tekst": "<p>Elke geurkaars gaat gratis op de post in België, ook als je er maar één bestelt.</p>",
+            "link": "shopify://collections/geurkaarsen-1",
+            "knop": "Naar de geurkaarsen",
+            "achtergrond": "#EDE4D8",
+            "tekstkleur": "#2B2B2B",
+            "tonen_tot": "2026-12-23"
+          }
+        },
+        "promo_potten": {
+          "type": "promo",
+          "settings": {
+            "na_product": 5,
+            "bovenregel": "Kleine potten",
+            "titel": "Neem er drie, krijg € 10 korting",
+            "tekst": "<p>Per drie kleine potten gaat er € 10 af, ook als je modellen mengt. De korting komt vanzelf in je winkelmandje.</p>",
+            "link": "shopify://collections/kleine-potten",
+            "knop": "Kies je drie potten",
+            "achtergrond": "#EDE4D8",
+            "tekstkleur": "#2B2B2B",
+            "tonen_tot": ""
+          }
+        },
+        "promo_verzending": {
+          "type": "promo",
+          "settings": {
+            "na_product": 9,
+            "bovenregel": "Verzending",
+            "titel": "Gratis verzonden vanaf € 99",
+            "tekst": "<p>In België, voor alles behalve zelliges.</p>",
+            "link": "",
+            "knop": "",
+            "achtergrond": "#EDE4D8",
+            "tekstkleur": "#2B2B2B",
+            "tonen_tot": ""
+          }
+        },
+        "promo_nieuwsbrief": {
+          "type": "promo",
+          "settings": {
+            "na_product": 13,
+            "bovenregel": "Nieuwsbrief",
+            "titel": "10 % op je eerste aankoop",
+            "tekst": "<p>Schrijf je onderaan de pagina in op de nieuwsbrief. Je krijgt de code meteen in je mailbox.</p>",
+            "link": "",
+            "knop": "",
+            "achtergrond": "#EDE4D8",
+            "tekstkleur": "#2B2B2B",
+            "tonen_tot": ""
+          }
+        }
+      },
+      "block_order": [
+        "promo_kaarsen",
+        "promo_potten",
+        "promo_verzending",
+        "promo_nieuwsbrief"
+      ]
+    },
+    "collection_list_QPAFMe": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_ANNMEY": {
+          "type": "collection",
+          "settings": {
+            "collection": "noor",
+            "subheading": "",
+            "button_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_ANNMEY"
+      ],
+      "disabled": true,
+      "name": "Collection list",
+      "settings": {
+        "title": "Collection list",
+        "enable_carousel": true,
+        "grid": 4,
+        "color_scheme": "default",
+        "full_width": true,
+        "coll_grid_image_shape": "square",
+        "coll_grid_image_position": "center center",
+        "coll_thumb_mob_per_row": "2",
+        "coll_grid_show_count": true,
+        "coll_text_position": "below",
+        "coll_text_position_under_mobile": false,
+        "coll_thumb_text_align_x": "center",
+        "coll_thumb_text_align_y": "center",
+        "coll_button_style": "primary"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_list_QPAFMe"
+  ]
+}

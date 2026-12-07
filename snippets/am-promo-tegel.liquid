@@ -1,0 +1,18 @@
+{%- comment -%} Promotegel tussen de producten van een collectie. Instellingen: blok "promo" in main-collection. {%- endcomment -%}
+{%- liquid
+  assign vandaag = 'now' | date: '%Y-%m-%d'
+  assign toon = true
+  if block.settings.tonen_tot != blank and vandaag > block.settings.tonen_tot
+    assign toon = false
+  endif
+-%}
+{%- if toon -%}
+<div class="product-block am-promo" {{ block.shopify_attributes }} style="--am-promo-bg: {{ block.settings.achtergrond }}; --am-promo-tekst: {{ block.settings.tekstkleur }};">
+  {%- if block.settings.link != blank -%}<a class="am-promo__inner" href="{{ block.settings.link }}">{%- else -%}<div class="am-promo__inner">{%- endif -%}
+    {%- if block.settings.bovenregel != blank -%}<p class="am-promo__boven">{{ block.settings.bovenregel }}</p>{%- endif -%}
+    <p class="am-promo__titel">{{ block.settings.titel }}</p>
+    {%- if block.settings.tekst != blank -%}<div class="am-promo__tekst">{{ block.settings.tekst }}</div>{%- endif -%}
+    {%- if block.settings.link != blank and block.settings.knop != blank -%}<span class="am-promo__knop">{{ block.settings.knop }}</span>{%- endif -%}
+  {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+</div>
+{%- endif -%}

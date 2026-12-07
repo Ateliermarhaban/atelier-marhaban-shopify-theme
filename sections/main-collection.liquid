@@ -1,3 +1,4 @@
+{{ 'am-promo-tegel.css' | asset_url | stylesheet_tag }}
 <div data-section-id="{{ section.id }}" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
 {% paginate collection.products by section.settings.coll_num_per_page_int %}
 
@@ -324,6 +325,14 @@
                   assign prioritised_loading = true
                 endif
                 render 'product-block', product: product, custom_aspect_ratio: chosen_aspect_ratio, animate: true, prioritised_loading: prioritised_loading
+                assign am_product_nr = forloop.index
+                if paginate.current_page == 1
+                  for block in section.blocks
+                    if block.type == 'promo' and block.settings.na_product == am_product_nr
+                      render 'am-promo-tegel', block: block
+                    endif
+                  endfor
+                endif
               endfor
             -%}
           </div>
@@ -803,6 +812,23 @@
         }
       ],
       "default": "2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promotegel",
+      "settings": [
+        { "type": "range", "id": "na_product", "label": "Toon na product nr.", "min": 1, "max": 24, "step": 1, "default": 3 },
+        { "type": "text", "id": "bovenregel", "label": "Bovenregel" },
+        { "type": "text", "id": "titel", "label": "Titel", "default": "Titel" },
+        { "type": "richtext", "id": "tekst", "label": "Tekst" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "knop", "label": "Linktekst" },
+        { "type": "color", "id": "achtergrond", "label": "Achtergrond", "default": "#EDE4D8" },
+        { "type": "color", "id": "tekstkleur", "label": "Tekstkleur", "default": "#2B2B2B" },
+        { "type": "text", "id": "tonen_tot", "label": "Tonen tot en met (JJJJ-MM-DD, leeg = altijd)" }
+      ]
     }
   ]
 }
