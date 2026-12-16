@@ -23,7 +23,7 @@
         "description": {
           "type": "description",
           "settings": {
-            "show_in_tab": false,
+            "show_in_tab": true,
             "open_tab": false,
             "icon": "",
             "show_in_quickbuy": false

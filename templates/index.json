@@ -53,9 +53,31 @@
             "button_url_2": "shopify://pages/professionals",
             "text_alignment": "bottom left"
           }
+        },
+        "slide_eindejaar": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/am-kaarsen-groep-leopard-zebra-raffia.jpg",
+            "mobile_image": "shopify://shop_images/am-kaarsen-groep-leopard-zebra-raffia.jpg",
+            "slide_link": "",
+            "subheading": "Vóór Kerst in huis",
+            "title": "Geurkaarsen, gratis verstuurd.",
+            "heading_max_width": 16,
+            "title_size": 54,
+            "title_size_mobile": 30,
+            "use_h1": false,
+            "text": "<p>Bestel vóór 18 december, dan staan ze er voor de feestdagen. Gratis verzending tot 23 december. Op 17 december is er stockverkoop in de showroom in Lievegem.</p>",
+            "enlarge_text": false,
+            "button_label_1": "Bekijk de kaarsen",
+            "button_url_1": "shopify://collections/geurkaarsen-1",
+            "button_label_2": "Cadeaus",
+            "button_url_2": "shopify://collections/cadeaus",
+            "text_alignment": "bottom left"
+          }
         }
       },
       "block_order": [
+        "slide_eindejaar",
         "slide_hand",
         "slide_beitel"
       ],

@@ -319,13 +319,27 @@
                 endfor
               endif
 
+              assign am_pass_count = 1
+              if section.settings.uitverkocht_achteraan
+                assign am_pass_count = 2
+              endif
+              assign am_product_nr = 0
+              for am_pass in (1..am_pass_count)
               for product in collection.products
+                if am_pass_count == 2
+                  if am_pass == 1 and product.available == false
+                    continue
+                  endif
+                  if am_pass == 2 and product.available
+                    continue
+                  endif
+                endif
+                assign am_product_nr = am_product_nr | plus: 1
                 assign prioritised_loading = false
-                if forloop.index0 < section.settings.grid
+                if am_product_nr <= section.settings.grid
                   assign prioritised_loading = true
                 endif
                 render 'product-block', product: product, custom_aspect_ratio: chosen_aspect_ratio, animate: true, prioritised_loading: prioritised_loading
-                assign am_product_nr = forloop.index
                 if paginate.current_page == 1
                   for block in section.blocks
                     if block.type == 'promo' and block.settings.na_product == am_product_nr
@@ -333,6 +347,7 @@
                     endif
                   endfor
                 endif
+              endfor
               endfor
             -%}
           </div>
@@ -455,6 +470,12 @@
       "step": 2,
       "label": "Number of products to show per page",
       "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "uitverkocht_achteraan",
+      "label": "Uitverkochte producten achteraan",
+      "default": false
     },
     {
       "type": "range",
