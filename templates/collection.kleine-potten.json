@@ -1,21 +1,49 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
+    "hero": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "titel": {
+          "type": "heading",
+          "settings": {
+            "title": "Kleine potten.",
+            "heading_max_width": 14,
+            "title_size": 56,
+            "title_size_mobile": 34,
+            "use_h1": true
+          }
+        },
+        "tekst": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Met de hand gedraaid in Marrakech.</p>",
+            "enlarge_text": false
+          }
+        }
+      },
+      "block_order": [
+        "titel",
+        "tekst"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Kleine_potten_trio_oker_mint_ijsblauw_-_vierkant_2048.jpg",
+        "height": "fixed",
+        "height_desktop": 600,
+        "height_mobile": 380,
+        "full_width": false,
+        "text_alignment": "bottom left",
+        "mobile_overlay_under": false,
+        "overlay_style": "shadow"
+      }
+    },
     "main": {
       "type": "main-collection",
       "custom_css": [
-        ".product-grid { max-width: 900px; margin-left: auto; margin-right: auto; }"
+        ".product-grid { max-width: 900px; margin-left: auto; margin-right: auto; }",
+        "@media (max-width: 767px) { .product-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; } .product-grid .product-block { width: auto !important; } }"
       ],
       "settings": {
-        "show_title": true,
+        "show_title": false,
         "show_image_behind_heading": false,
         "heading_image_height": "medium",
         "overlay_style": "shadow",
@@ -49,43 +77,52 @@
         "rel_coll_grid_mobile": "2"
       }
     },
-    "collection_list_QPAFMe": {
-      "type": "collection-list",
+    "sets": {
+      "type": "am-sets-kleine-potten",
       "blocks": {
-        "collection_ANNMEY": {
-          "type": "collection",
+        "set_j": {
+          "type": "set",
           "settings": {
-            "collection": "noor",
-            "subheading": "",
-            "button_label": ""
+            "image": "shopify://shop_images/am-set-kleine-potten-jamila-jamila-jamila.jpg",
+            "label": "Jamila · Jamila · Jamila",
+            "price": "€ 47",
+            "was_price": "€ 57"
+          }
+        },
+        "set_m": {
+          "type": "set",
+          "settings": {
+            "image": "shopify://shop_images/am-set-kleine-potten-kasbah-amara-jamila.jpg",
+            "label": "Kasbah · Amara · Jamila",
+            "price": "€ 77",
+            "was_price": "€ 87"
+          }
+        },
+        "set_k": {
+          "type": "set",
+          "settings": {
+            "image": "shopify://shop_images/am-set-kleine-potten-kasbah-kasbah-kasbah.jpg",
+            "label": "Kasbah · Kasbah · Kasbah",
+            "price": "€ 107",
+            "was_price": "€ 117"
           }
         }
       },
       "block_order": [
-        "collection_ANNMEY"
+        "set_j",
+        "set_m",
+        "set_k"
       ],
-      "disabled": true,
-      "name": "Collection list",
       "settings": {
-        "title": "Collection list",
-        "enable_carousel": true,
-        "grid": 4,
-        "color_scheme": "default",
-        "full_width": true,
-        "coll_grid_image_shape": "square",
-        "coll_grid_image_position": "center center",
-        "coll_thumb_mob_per_row": "2",
-        "coll_grid_show_count": true,
-        "coll_text_position": "below",
-        "coll_text_position_under_mobile": false,
-        "coll_thumb_text_align_x": "center",
-        "coll_thumb_text_align_y": "center",
-        "coll_button_style": "primary"
+        "heading": "Drie samen, € 10 minder.",
+        "text": "<p>Mengen mag: kies drie kleine potten in de modellen en kleuren die je wil.</p>",
+        "note": "De korting komt vanzelf in je winkelmandje."
       }
     }
   },
   "order": [
+    "hero",
     "main",
-    "collection_list_QPAFMe"
+    "sets"
   ]
 }
