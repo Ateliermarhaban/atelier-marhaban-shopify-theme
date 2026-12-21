@@ -11097,8 +11097,7 @@ model-viewer .container {
 .image-cont--tegel { background: #f7f3ec; }
 .image-cont--tegel .product-block__image img, .image-cont--tegel .product-block__image .img-ar { transform: scale(0.88); transform-origin: center; }
 
-/* Atelier Marhaban: cookiebanner van Shopify, dekkende achtergrond en compact op gsm */
-#shopify-pc__banner.shopify-pc__banner__dialog { background-color: #f7f1ed; }
+/* Atelier Marhaban: cookiebanner van Shopify compact op gsm */
 @media only screen and (max-width: 767.98px) {
   #shopify-pc__banner.shopify-pc__banner__dialog {
     left: 12px;
