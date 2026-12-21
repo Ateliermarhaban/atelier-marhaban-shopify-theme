@@ -26,7 +26,7 @@
         "levering": {
           "type": "text",
           "settings": {
-            "text": "Incl. btw. Gratis verzending in België vanaf € 99.",
+            "text": "Incl. btw. Gratis verzending in België vanaf € 45.",
             "icon": "",
             "icon_size": "small",
             "enable_box": false,
@@ -133,7 +133,7 @@
           "settings": {
             "title": "Verzending en afhalen",
             "icon": "",
-            "content": "<p><strong>België:</strong> € 9,95, gratis vanaf € 99.<br><strong>Nederland, Frankrijk, Luxemburg:</strong> € 14,95, gratis vanaf € 250.<br><strong>Afhalen in Lievegem:</strong> gratis. Atelier Marhaban neemt contact op om een moment af te spreken.</p><p>Terugsturen kan volgens het <a href=\"/policies/refund-policy\">retourbeleid</a>.</p>",
+            "content": "<p><strong>België:</strong> € 4,95, gratis vanaf € 45.<br><strong>Nederland, Frankrijk, Luxemburg:</strong> € 14,95, gratis vanaf € 250.<br><strong>Afhalen in Lievegem:</strong> gratis. Atelier Marhaban neemt contact op om een moment af te spreken.</p><p>Terugsturen kan volgens het <a href=\"/policies/refund-policy\">retourbeleid</a>.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -199,7 +199,7 @@
         "tekst": {
           "type": "text",
           "settings": {
-            "text": "<p>Kasbah Staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 49</strong> in plaats van € 57.</p>",
+            "text": "<p>Kasbah staat sterker in een groepje: een glanzende naast een matte, of drie tinten van dezelfde kleur op een rij op de vensterbank. Kies drie potjes in de kleuren die je wil: in het winkelmandje betaal je <strong>€ 107</strong> in plaats van € 117.</p>",
             "enlarge_text": false
           }
         }
@@ -301,7 +301,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Wat kan ik met Kasbah S doen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de keuken. Voor pollepels, spatels en houten lepels. Kasbah is 20 cm hoog, dus ook lange lepels staan er stevig in. Voor kruiden. Voor basilicum, munt of tijm, op de vensterbank of in de zomer buiten. Zet het plantje er met kweekpotje in, of verplant het: er zit een gaatje in de bodem. Als lichtje. Met een theelichtje erin.\"}},{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. In de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "{%- if request.locale.iso_code == 'nl' -%}<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Wat kan ik met Kasbah S doen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de keuken. Voor pollepels, spatels en houten lepels. Kasbah is 20 cm hoog, dus ook lange lepels staan er stevig in. Voor kruiden. Voor basilicum, munt of tijm, op de vensterbank of in de zomer buiten. Zet het plantje er met kweekpotje in, of verplant het: er zit een gaatje in de bodem. Als lichtje. Met een theelichtje erin.\"}},{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Kasbah S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Kasbah S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. In de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Kasbah S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"20 cm hoog en 15 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 4,95, gratis vanaf € 45. Afhalen in Lievegem is gratis.\"}}]}</script>{%- endif -%}"
       }
     }
   },

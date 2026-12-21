@@ -8,7 +8,7 @@
   Verzendtarieven volgen de Shopify-verzendprofielen (11/11/2026):
   - zelliges, bejmats, kubussen: pallet, BE € 75, NL/FR/LU € 110 (tot 60 kg)
   - stalen: verzending inbegrepen
-  - rest: BE € 9,95 (gratis vanaf € 150), NL/FR/LU € 14,95 (gratis vanaf € 250)
+  - rest: BE € 4,95 (gratis vanaf € 45), NL/FR/LU € 14,95 (gratis vanaf € 250)
   Geen gtin: de barcodes zijn interne EAN-13 (2001...), geen geldige GTIN.
   Retourbeleid (12/11/2026): 14 dagen, terugzending op kosten van de klant, per post of in de showroom.
 
@@ -23,6 +23,8 @@
     assign am_kind = 'pallet'
   elsif am_type == 'staal'
     assign am_kind = 'staal'
+  elsif product.handle == 'noor'
+    assign am_kind = 'afhalen'
   endif
 
   assign am_desc = product.description | strip_html | strip_newlines | strip
@@ -46,7 +48,7 @@
     "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
     "itemCondition": "https://schema.org/NewCondition",
     "merchantReturnLink": {{ request.origin | append: '/policies/refund-policy' | json }}
-  },
+  }{% unless am_kind == 'afhalen' %},
   "shippingDetails": [
     {%- for country in am_countries -%}
       {%- liquid
@@ -64,8 +66,8 @@
           assign am_transit_max = 3
         else
           if country == 'BE'
-            assign am_rate = '9.95'
-            assign am_free = 15000
+            assign am_rate = '4.95'
+            assign am_free = 4500
           else
             assign am_rate = '14.95'
             assign am_free = 25000
@@ -85,7 +87,7 @@
         }
       }__SEP_{{ country }}__
     {%- endfor -%}
-  ]
+  ]{% endunless %}
 {%- endcapture -%}
 
 <script type="application/ld+json">
@@ -160,10 +162,10 @@
       endfor
       if am_kind == 'pakje'
         assign v_extra = v_extra | replace_first: '"__RATE__"', '"RATE_BE"' | replace: '"__RATE__"', '"RATE_X"'
-        if variant.price >= 15000
+        if variant.price >= 4500
           assign v_extra = v_extra | replace: '"RATE_BE"', '"0.00"'
         else
-          assign v_extra = v_extra | replace: '"RATE_BE"', '"9.95"'
+          assign v_extra = v_extra | replace: '"RATE_BE"', '"4.95"'
         endif
         if variant.price >= 25000
           assign v_extra = v_extra | replace: '"RATE_X"', '"0.00"'

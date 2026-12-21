@@ -36,43 +36,43 @@
 
         <div class="flexible-layout flexible-layout--form">
           <div class="column column--half">
-            <label for="am_aanspreking">Aanspreking *</label>
+            <label for="am_aanspreking">{% case request.locale.iso_code %}{% when 'fr' %}Civilité *{% when 'en' %}Title *{% else %}Aanspreking *{% endcase %}</label>
             <select id="am_aanspreking" required data-am-field="Aanspreking">
-              <option value="">Kies</option>
-              <option value="Mevrouw">Mevrouw</option>
-              <option value="Meneer">Meneer</option>
+              <option value="">{% case request.locale.iso_code %}{% when 'fr' %}Choisir{% when 'en' %}Choose{% else %}Kies{% endcase %}</option>
+              <option value="Mevrouw">{% case request.locale.iso_code %}{% when 'fr' %}Madame{% when 'en' %}Ms{% else %}Mevrouw{% endcase %}</option>
+              <option value="Meneer">{% case request.locale.iso_code %}{% when 'fr' %}Monsieur{% when 'en' %}Mr{% else %}Meneer{% endcase %}</option>
             </select>
           </div>
           <div class="column column--half">
-            <label for="am_beroep">Beroep *</label>
+            <label for="am_beroep">{% case request.locale.iso_code %}{% when 'fr' %}Profession *{% when 'en' %}Profession *{% else %}Beroep *{% endcase %}</label>
             <select id="am_beroep" required data-am-field="Beroep">
-              <option value="">Kies</option>
-              <option value="Architect of interieurontwerper" data-tag="Interieurarchitect">Architect of interieurontwerper</option>
-              <option value="Tegelhandel of plaatser" data-tag="Tegelbedrijf">Tegelhandel of plaatser</option>
-              <option value="Winkel of conceptstore" data-tag="Detailzaak">Winkel of conceptstore</option>
-              <option value="Hotel, horeca of project" data-tag="Project">Hotel, horeca of project</option>
-              <option value="Particulier" data-tag="Particulier">Particulier</option>
-              <option value="Andere">Andere</option>
+              <option value="">{% case request.locale.iso_code %}{% when 'fr' %}Choisir{% when 'en' %}Choose{% else %}Kies{% endcase %}</option>
+              <option value="Architect of interieurontwerper" data-tag="Interieurarchitect">{% case request.locale.iso_code %}{% when 'fr' %}Architecte ou architecte d’intérieur{% when 'en' %}Architect or interior designer{% else %}Architect of interieurontwerper{% endcase %}</option>
+              <option value="Tegelhandel of plaatser" data-tag="Tegelbedrijf">{% case request.locale.iso_code %}{% when 'fr' %}Négoce de carrelage ou carreleur{% when 'en' %}Tile shop or tiler{% else %}Tegelhandel of plaatser{% endcase %}</option>
+              <option value="Winkel of conceptstore" data-tag="Detailzaak">{% case request.locale.iso_code %}{% when 'fr' %}Magasin ou concept store{% when 'en' %}Shop or concept store{% else %}Winkel of conceptstore{% endcase %}</option>
+              <option value="Hotel, horeca of project" data-tag="Project">{% case request.locale.iso_code %}{% when 'fr' %}Hôtel, horeca ou projet{% when 'en' %}Hotel, hospitality or project{% else %}Hotel, horeca of project{% endcase %}</option>
+              <option value="Particulier" data-tag="Particulier">{% case request.locale.iso_code %}{% when 'fr' %}Particulier{% when 'en' %}Private individual{% else %}Particulier{% endcase %}</option>
+              <option value="Andere">{% case request.locale.iso_code %}{% when 'fr' %}Autre{% when 'en' %}Other{% else %}Andere{% endcase %}</option>
             </select>
           </div>
           <div class="column column--half">
-            <label for="am_first_name">Voornaam *</label>
+            <label for="am_first_name">{% case request.locale.iso_code %}{% when 'fr' %}Prénom *{% when 'en' %}First name *{% else %}Voornaam *{% endcase %}</label>
             <input type="text" id="am_first_name" name="contact[first_name]" autocomplete="given-name" required>
           </div>
           <div class="column column--half">
-            <label for="am_last_name">Familienaam *</label>
+            <label for="am_last_name">{% case request.locale.iso_code %}{% when 'fr' %}Nom *{% when 'en' %}Last name *{% else %}Familienaam *{% endcase %}</label>
             <input type="text" id="am_last_name" name="contact[last_name]" autocomplete="family-name" required>
           </div>
           <div class="column column--full">
-            <label for="am_bedrijf">Bedrijf</label>
+            <label for="am_bedrijf">{% case request.locale.iso_code %}{% when 'fr' %}Entreprise{% when 'en' %}Company{% else %}Bedrijf{% endcase %}</label>
             <input type="text" id="am_bedrijf" autocomplete="organization" data-am-field="Bedrijf">
           </div>
           <div class="column column--half">
-            <label for="am_email">E-mail *</label>
+            <label for="am_email">{% case request.locale.iso_code %}{% when 'fr' %}E-mail *{% when 'en' %}Email *{% else %}E-mail *{% endcase %}</label>
             <input type="email" id="am_email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required>
           </div>
           <div class="column column--half">
-            <label for="am_phone">Telefoon</label>
+            <label for="am_phone">{% case request.locale.iso_code %}{% when 'fr' %}Téléphone{% when 'en' %}Phone{% else %}Telefoon{% endcase %}</label>
             <input type="tel" id="am_phone" autocomplete="tel" data-am-field="Telefoon">
           </div>
         </div>

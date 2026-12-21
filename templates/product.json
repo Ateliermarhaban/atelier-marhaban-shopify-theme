@@ -67,6 +67,12 @@
             "size_chart_page": ""
           }
         },
+        "am_afhalen": {
+          "type": "custom-liquid",
+          "settings": {
+            "custom_liquid": "{%- if product.handle == 'noor' -%}<p>{% case request.locale.iso_code %}{% when 'fr' %}À retirer uniquement au showroom de Lievegem, sur rendez-vous. Un grand pot ne voyage pas en colis.{% when 'en' %}Pick-up only at the showroom in Lievegem, by appointment. A large pot does not travel as a parcel.{% else %}Enkel af te halen in de showroom in Lievegem, op afspraak. Een grote pot reist niet als pakje.{% endcase %}</p>{%- endif -%}"
+          }
+        },
         "buy-buttons": {
           "type": "buy-buttons",
           "settings": {
@@ -86,6 +92,7 @@
         "description",
         "divider",
         "variant-picker",
+        "am_afhalen",
         "buy-buttons"
       ],
       "settings": {

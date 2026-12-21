@@ -3,18 +3,52 @@
   Opent de camera in de pagina, leest de QR van een product (atelier-marhaban.com/p/...)
   en legt het product in het mandje zonder de site te verlaten.
 {%- endcomment -%}
+{%- liquid
+  case request.locale.iso_code
+  when 'fr'
+    assign t_btn = "Scanner un autre produit"
+    assign t_title = "Scanner un produit"
+    assign t_aim = "Dirigez l’appareil photo vers le code QR du produit."
+    assign t_close = "Fermer"
+    assign t_wrong = "Ce code ne correspond à aucun produit d’Atelier Marhaban."
+    assign t_adding = "Ajout en cours…"
+    assign t_fail = "L’ajout n’a pas fonctionné. Veuillez réessayer."
+    assign t_nocam = "Votre appareil n’autorise pas la caméra dans le navigateur. Scannez le code QR avec l’application Appareil photo."
+    assign t_denied = "La caméra n’a pas pu s’ouvrir. Autorisez le site à y accéder ou scannez avec l’application Appareil photo."
+  when 'en'
+    assign t_btn = "Scan another product"
+    assign t_title = "Scan a product"
+    assign t_aim = "Point your camera at the product’s QR code."
+    assign t_close = "Close"
+    assign t_wrong = "This code does not belong to an Atelier Marhaban product."
+    assign t_adding = "Adding…"
+    assign t_fail = "That did not work. Please try again."
+    assign t_nocam = "Your device does not allow camera access in the browser. Scan the QR code with your camera app."
+    assign t_denied = "The camera could not open. Give the website access to your camera or scan with your camera app."
+  else
+    assign t_btn = "Scan nog een product"
+    assign t_title = "Product scannen"
+    assign t_aim = "Richt de camera op de QR-code van het product."
+    assign t_close = "Sluiten"
+    assign t_wrong = "Deze code hoort niet bij een product van Atelier Marhaban."
+    assign t_adding = "Toevoegen…"
+    assign t_fail = "Toevoegen lukte niet. Probeer opnieuw."
+    assign t_nocam = "Je toestel laat geen camera toe in de browser. Scan de QR-code met de camera-app."
+    assign t_denied = "De camera kon niet openen. Geef de website toegang tot je camera of scan met de camera-app."
+  endcase
+-%}
 <div class="cart-scan">
   <button type="button" class="btn btn--secondary btn--wide cart-scan__open" data-cart-scan-open>
     <svg class="cart-scan__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.7l1.4-2h6.8l1.4 2h1.7A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg>
-    <span>Scan nog een product</span>
+    <span>{{ t_btn }}</span>
   </button>
 </div>
 
-<div class="cart-scan__overlay" data-cart-scan-overlay hidden role="dialog" aria-modal="true" aria-label="Product scannen">
+<div class="cart-scan__overlay" data-cart-scan-overlay hidden role="dialog" aria-modal="true" aria-label="{{ t_title }}">
   <video class="cart-scan__video" data-cart-scan-video playsinline muted></video>
   <div class="cart-scan__frame" aria-hidden="true"></div>
-  <p class="cart-scan__msg" data-cart-scan-msg>Richt de camera op de QR-code van het product.</p>
-  <button type="button" class="btn cart-scan__close" data-cart-scan-close>Sluiten</button>
+  <p class="cart-scan__msg" data-cart-scan-msg>{{ t_aim }}</p>
+  <button type="button" class="btn cart-scan__close" data-cart-scan-close>{{ t_close }}</button>
 </div>
 
 <style>
@@ -59,11 +93,11 @@
     }
     function handle(text) {
       var path = productPath(text);
-      if (!path) { msg.textContent = 'Deze code hoort niet bij een product van Atelier Marhaban.'; busy = false; return; }
-      msg.textContent = 'Toevoegen…';
+      if (!path) { msg.textContent = {{ t_wrong | json }}; busy = false; return; }
+      msg.textContent = {{ t_adding | json }};
       fetch(path, { credentials: 'same-origin' })
         .then(function () { stop(); location.href = {{ routes.cart_url | json }}; })
-        .catch(function () { msg.textContent = 'Toevoegen lukte niet. Probeer opnieuw.'; busy = false; });
+        .catch(function () { msg.textContent = {{ t_fail | json }}; busy = false; });
     }
     function tick() {
       if (!stream) return;
@@ -91,11 +125,11 @@
       msg = overlay.querySelector('[data-cart-scan-msg]');
       if (overlay.parentNode !== document.body) document.body.appendChild(overlay);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        alert('Je toestel laat geen camera toe in de browser. Scan de QR-code met de camera-app.');
+        alert({{ t_nocam | json }});
         return;
       }
       overlay.hidden = false; busy = false; document.documentElement.style.overflow = 'hidden';
-      msg.textContent = 'Richt de camera op de QR-code van het product.';
+      msg.textContent = {{ t_aim | json }};
       var ready = ('BarcodeDetector' in window)
         ? window.BarcodeDetector.getSupportedFormats().then(function (f) {
             if (f.indexOf('qr_code') > -1) { detector = new window.BarcodeDetector({ formats: ['qr_code'] }); } else { return loadJsQR(); }
@@ -104,7 +138,7 @@
       Promise.all([ready, navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })])
         .then(function (r) { stream = r[1]; video.srcObject = stream; return video.play(); })
         .then(tick)
-        .catch(function () { msg.textContent = 'De camera kon niet openen. Geef de website toegang tot je camera of scan met de camera-app.'; });
+        .catch(function () { msg.textContent = {{ t_denied | json }}; });
     });
   })();
 </script>

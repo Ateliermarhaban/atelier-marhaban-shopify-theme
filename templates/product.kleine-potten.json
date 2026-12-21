@@ -26,7 +26,7 @@
         "levering": {
           "type": "text",
           "settings": {
-            "text": "Incl. btw. Gratis verzending in België vanaf € 99.",
+            "text": "Incl. btw. Gratis verzending in België vanaf € 45.",
             "icon": "",
             "icon_size": "small",
             "enable_box": false,
@@ -133,7 +133,7 @@
           "settings": {
             "title": "Verzending en afhalen",
             "icon": "",
-            "content": "<p><strong>België:</strong> € 9,95, gratis vanaf € 99.<br><strong>Nederland, Frankrijk, Luxemburg:</strong> € 14,95, gratis vanaf € 250.<br><strong>Afhalen in Lievegem:</strong> gratis. Atelier Marhaban neemt contact op om een moment af te spreken.</p><p>Terugsturen kan volgens het <a href=\"/policies/refund-policy\">retourbeleid</a>.</p>",
+            "content": "<p><strong>België:</strong> € 4,95, gratis vanaf € 45.<br><strong>Nederland, Frankrijk, Luxemburg:</strong> € 14,95, gratis vanaf € 250.<br><strong>Afhalen in Lievegem:</strong> gratis. Atelier Marhaban neemt contact op om een moment af te spreken.</p><p>Terugsturen kan volgens het <a href=\"/policies/refund-policy\">retourbeleid</a>.</p>",
             "page": "",
             "custom_liquid": "",
             "open": false,
@@ -301,7 +301,7 @@
       "settings": {
         "full_width": true,
         "show_space": false,
-        "code": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Wat kan ik met Jamila S doen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Als lichtje. Met een theelichtje erin. In de keuken. Voor pollepels, spatels en houten lepels. Voor kruiden. Voor basilicum, munt of tijm, op de vensterbank of in de zomer buiten. Zet het plantje er met kweekpotje in, of verplant het: er zit een gaatje in de bodem.\"}},{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. In de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 9,95, gratis vanaf € 99. Afhalen in Lievegem is gratis.\"}}]}</script>"
+        "code": "{%- if request.locale.iso_code == 'nl' -%}<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Wat kan ik met Jamila S doen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Als lichtje. Met een theelichtje erin. In de keuken. Voor pollepels, spatels en houten lepels. Voor kruiden. Voor basilicum, munt of tijm, op de vensterbank of in de zomer buiten. Zet het plantje er met kweekpotje in, of verplant het: er zit een gaatje in de bodem.\"}},{\"@type\":\"Question\",\"name\":\"Kan ik een plant in Jamila S zetten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Er zit een gaatje in de bodem: zet er binnen een schoteltje onder. Kies email, mat email of tadelakt; gekalkt is niet waterbestendig.\"}},{\"@type\":\"Question\",\"name\":\"Mag Jamila S buiten staan?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In de zomer, in email of mat email. In de winter binnen zetten.\"}},{\"@type\":\"Question\",\"name\":\"Hoe groot is Jamila S?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"15 cm hoog en 9 cm diameter, met de hand gedraaid in Marrakech.\"}},{\"@type\":\"Question\",\"name\":\"Wat kost de verzending?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In België € 4,95, gratis vanaf € 45. Afhalen in Lievegem is gratis.\"}}]}</script>{%- endif -%}"
       }
     }
   },

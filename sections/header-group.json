@@ -18,7 +18,7 @@
           "type": "announcement",
           "disabled": true,
           "settings": {
-            "text": "Kaarsen gratis verstuurd tot 23 december. <a href=\"/collections/geurkaarsen-1\">Vóór Kerst in huis</a>",
+            "text": "Kaarsen gratis verstuurd tot 23 december. <a href=\"/collections/geurkaarsen-1\">Bekijk wat klaarstaat</a>",
             "show_countdown": false,
             "hide_on_end": false,
             "end_date": "",
@@ -99,7 +99,7 @@
         "1601308104445": {
           "type": "message",
           "settings": {
-            "heading": "Gratis verzending vanaf € 150",
+            "heading": "Gratis verzending vanaf € 45",
             "subheading": "",
             "link_url": ""
           }
@@ -133,7 +133,7 @@
         "head_not_col_txt1": "#5e7361",
         "head_not_col_txt2": "#5e7361",
         "head_not_mob_show": false,
-        "head_not_mob_text": "Gratis verzending vanaf € 150",
+        "head_not_mob_text": "Gratis verzending vanaf € 45",
         "head_not_mob_url": ""
       }
     },

@@ -7,6 +7,11 @@
 {%- liquid
   layout none
   assign slogan = 'Met de hand gemaakt.<br>Door jou gekozen.'
+  if request.locale.iso_code == 'fr'
+    assign slogan = 'Fait à la main.<br>Choisi par vous.'
+  elsif request.locale.iso_code == 'en'
+    assign slogan = 'Made by hand.<br>Chosen by you.'
+  endif
   assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros | strip_html
 -%}
 <!doctype html>
@@ -15,7 +20,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Cadeaubon van {{ formatted_initial_value }} | {{ shop.name }}</title>
+  <title>{% case request.locale.iso_code %}{% when 'fr' %}Carte cadeau de{% when 'en' %}Gift card,{% else %}Cadeaubon van{% endcase %} {{ formatted_initial_value }} | {{ shop.name }}</title>
   {%- if settings.favicon != blank -%}
     <link rel="icon" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
   {%- endif -%}
@@ -99,32 +104,32 @@
 
     <section class="sheet" aria-label="Achterkant"><div class="back">
       <div class="head">
-        <h1>Cadeaubon</h1>
+        <h1>{% case request.locale.iso_code %}{% when 'fr' %}Carte cadeau{% when 'en' %}Gift card{% else %}Cadeaubon{% endcase %}</h1>
         <img class="emb" src="{{ 'am-embleem-groen.svg' | asset_url }}" alt="">
       </div>
 
       {%- if gift_card.recipient and gift_card.recipient.name != blank -%}
-        <div class="block"><p class="lbl">Voor</p><p class="val">{{ gift_card.recipient.name | escape }}</p></div>
+        <div class="block"><p class="lbl">{% case request.locale.iso_code %}{% when 'fr' %}Pour{% when 'en' %}For{% else %}Voor{% endcase %}</p><p class="val">{{ gift_card.recipient.name | escape }}</p></div>
       {%- endif -%}
 
       {%- if gift_card.message != blank -%}
-        <div class="block"><p class="lbl">Boodschap</p><p class="msg">{{ gift_card.message | escape }}</p></div>
+        <div class="block"><p class="lbl">{% case request.locale.iso_code %}{% when 'fr' %}Message{% when 'en' %}Message{% else %}Boodschap{% endcase %}</p><p class="msg">{{ gift_card.message | escape }}</p></div>
       {%- endif -%}
 
       <div class="block row">
         <div>
-          <p class="lbl">Waarde</p>
+          <p class="lbl">{% case request.locale.iso_code %}{% when 'fr' %}Valeur{% when 'en' %}Value{% else %}Waarde{% endcase %}</p>
           <p class="amount">{{ gift_card.initial_value | money_without_trailing_zeros }}</p>
         </div>
         {%- if gift_card.expires_on -%}
-          <div><p class="lbl">Geldig tot</p><p class="val">{{ gift_card.expires_on | date: '%d/%m/%Y' }}</p></div>
+          <div><p class="lbl">{% case request.locale.iso_code %}{% when 'fr' %}Valable jusqu’au{% when 'en' %}Valid until{% else %}Geldig tot{% endcase %}</p><p class="val">{{ gift_card.expires_on | date: '%d/%m/%Y' }}</p></div>
         {%- endif -%}
       </div>
 
       {%- if gift_card.enabled == false or gift_card.expired -%}
-        <p class="note">Deze cadeaubon is niet meer geldig.</p>
+        <p class="note">{% case request.locale.iso_code %}{% when 'fr' %}Cette carte cadeau n’est plus valable.{% when 'en' %}This gift card is no longer valid.{% else %}Deze cadeaubon is niet meer geldig.{% endcase %}</p>
       {%- elsif gift_card.balance != gift_card.initial_value -%}
-        <p class="note">Nog te besteden: {{ gift_card.balance | money }}</p>
+        <p class="note">{% case request.locale.iso_code %}{% when 'fr' %}Solde restant :{% when 'en' %}Balance remaining:{% else %}Nog te besteden:{% endcase %} {{ gift_card.balance | money }}</p>
       {%- endif -%}
 
       <div class="block">
@@ -136,16 +141,16 @@
       </div>
 
       <div class="how">
-        <b>Online</b>: vul de code in bij het afrekenen op www.atelier-marhaban.com.<br>
-        <b>In de showroom</b>: toon de code bij het afrekenen. Afspraak via +32 9 367 06 69 of info@atelier-marhaban.com.<br>
-        De bon is meermaals te gebruiken tot het bedrag op is. Niet inwisselbaar voor geld.
+        {% case request.locale.iso_code %}{% when 'fr' %}<b>En ligne</b> : saisissez le code au moment du paiement sur www.atelier-marhaban.com.{% when 'en' %}<b>Online</b>: enter the code at checkout on www.atelier-marhaban.com.{% else %}<b>Online</b>: vul de code in bij het afrekenen op www.atelier-marhaban.com.{% endcase %}<br>
+        {% case request.locale.iso_code %}{% when 'fr' %}<b>Au showroom</b> : présentez le code au moment du paiement. Rendez-vous au +32 9 367 06 69 ou via info@atelier-marhaban.com.{% when 'en' %}<b>In the showroom</b>: show the code when you pay. Appointments via +32 9 367 06 69 or info@atelier-marhaban.com.{% else %}<b>In de showroom</b>: toon de code bij het afrekenen. Afspraak via +32 9 367 06 69 of info@atelier-marhaban.com.{% endcase %}<br>
+        {% case request.locale.iso_code %}{% when 'fr' %}La carte est utilisable en plusieurs fois, jusqu’à épuisement du montant. Non échangeable contre de l’argent.{% when 'en' %}The card can be used several times until the amount is spent. Not redeemable for cash.{% else %}De bon is meermaals te gebruiken tot het bedrag op is. Niet inwisselbaar voor geld.{% endcase %}
       </div>
     </div></section>
   </div>
 
   <div class="actions">
-    <button class="btn btn--primary" onclick="window.print();">Afdrukken op A5</button>
-    <a class="btn btn--secondary" href="{{ shop.url }}">Naar de webshop</a>
+    <button class="btn btn--primary" onclick="window.print();">{% case request.locale.iso_code %}{% when 'fr' %}Imprimer en A5{% when 'en' %}Print on A5{% else %}Afdrukken op A5{% endcase %}</button>
+    <a class="btn btn--secondary" href="{{ shop.url }}">{% case request.locale.iso_code %}{% when 'fr' %}Vers la boutique en ligne{% when 'en' %}To the webshop{% else %}Naar de webshop{% endcase %}</a>
   </div>
   {%- if gift_card.pass_url -%}
     <div class="wallet">

@@ -406,7 +406,7 @@
   },
   "current": {
     "show_free_shipping_bar": true,
-    "free_shipping_amounts": "BE:EUR:9900\nNL:EUR:25000\nFR:EUR:25000\nLU:EUR:25000",
+    "free_shipping_amounts": "BE:EUR:4500\nNL:EUR:25000\nFR:EUR:25000\nLU:EUR:25000",
     "free_shipping_bar_col_met": "#5e7361",
     "max_page_width": 1420,
     "use_fullwidth_layout": true,
