@@ -83,12 +83,12 @@
     "product": {
       "add_to_cart": "Ajouter au panier",
       "added_to_cart_with_link_html": "Ajouté à votre <a href=\"{{ cart_url }}\">Panier</a>",
-      "backorder": "est en rupture de stock et sera expédié dès qu’il sera de retour en stock.",
+      "backorder": "Pas en stock, mais disponible sur commande. Atelier Marhaban confirme le délai de livraison sous quelques jours ouvrables.",
       "barcode": "Code-barres:",
       "choose_a": "Choisir un",
       "description": "Description",
       "from": "De",
-      "include_taxes": "Taxes incluses",
+      "include_taxes": "TVA incluse",
       "media": {
         "gallery_viewer": "Visionneuse de galerie",
         "load_image": "Charger l’image {{ index }} dans la vue de galerie",
@@ -120,7 +120,7 @@
       },
       "product_variants": "Variantes de produit",
       "quantity": "Quantité",
-      "quick_buy": "Coup d'oeil",
+      "quick_buy": "Aperçu rapide",
       "reviews_count": {
         "one": "{{ count }} avis",
         "other": "{{ count }} avis"
@@ -130,7 +130,7 @@
       "sku": "SKU :",
       "sold_out": "Épuisé",
       "value_reduction_html": "{{ amount }} de réduction",
-      "vendor": "Distributeur",
+      "vendor": "Par",
       "view_details": "Voir les détails",
       "xr_button": "Voir dans votre espace"
     },
@@ -283,9 +283,9 @@
   "cart": {
     "general": {
       "title": "Votre panier",
-      "backorder": "Le produit est en rupture de stock et sera expédié dès qu’il sera de retour en stock.",
-      "free_shipping": "Votre commande est éligible à la livraison gratuite !",
-      "free_shipping_deficit_html": "Dépensez <strong>{{ amount }}</strong> de plus pour <strong>la livraison gratuite</strong> !",
+      "backorder": "Pas en stock, mais disponible sur commande. Atelier Marhaban confirme le délai de livraison sous quelques jours ouvrables.",
+      "free_shipping": "La livraison de votre commande est offerte.",
+      "free_shipping_deficit_html": "Plus que <strong>{{ amount }}</strong> pour la livraison offerte.",
       "taxes_and_shipping_at_checkout": "Taxes, réductions et frais d’expédition calculés à l’étape du paiement.",
       "taxes_and_shipping_at_checkout_html": "Taxes, réductions et <a href=\"{{ link }}\">frais d’expédition</a> calculés à l’étape du paiement.",
       "taxes_included_shipping_at_checkout": "Taxe incluse, frais d’expédition et réductions calculés à l’étape du paiement.",
@@ -315,7 +315,7 @@
       "submit": "Calculer",
       "single_rate": "Il y a un tarif de livraison pour cette destination :",
       "multiple_rates": "Il y a plusieurs tarifs de livraison pour cette destination :",
-      "no_rates": "Nous n’expédions pas vers cette destination.",
+      "no_rates": "Atelier Marhaban ne livre pas à cette destination.",
       "error": "Veuillez corriger les erreurs suivantes :"
     },
     "summary": {

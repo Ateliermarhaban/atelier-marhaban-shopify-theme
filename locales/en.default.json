@@ -83,7 +83,7 @@
     "product": {
       "add_to_cart": "Add to cart",
       "added_to_cart_with_link_html": "Added to your <a href=\"{{ cart_url }}\">Cart</a>",
-      "backorder": "is backordered and will ship as soon as it is back in stock.",
+      "backorder": "Not in stock, but available to order. Atelier Marhaban will confirm the delivery time within a few working days.",
       "barcode": "Barcode:",
       "choose_a": "Choose a",
       "description": "Description",
@@ -283,9 +283,9 @@
   "cart": {
     "general": {
       "title": "Your cart",
-      "backorder": "Product is backordered and will ship as soon as it is back in stock.",
-      "free_shipping": "Your order is eligible for free shipping!",
-      "free_shipping_deficit_html": "Spend <strong>{{ amount }}</strong> more for <strong>free shipping</strong>!",
+      "backorder": "Not in stock, but available to order. Atelier Marhaban will confirm the delivery time within a few working days.",
+      "free_shipping": "Your order ships for free.",
+      "free_shipping_deficit_html": "<strong>{{ amount }}</strong> to go for free shipping.",
       "taxes_and_shipping_at_checkout": "Taxes, discounts and shipping calculated at checkout.",
       "taxes_and_shipping_at_checkout_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
       "taxes_included_shipping_at_checkout": "Tax included, shipping and discounts calculated at checkout.",
