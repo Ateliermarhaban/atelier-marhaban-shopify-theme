@@ -430,7 +430,7 @@ const normVat = (v) => String(v || '').replace(/[\s.]/g, '').toUpperCase();
  * Bestaat het niet, dan wordt het aangemaakt met naam en btw. Geeft het id terug.
  */
 export async function findOrCreateCompany({ name, vat }) {
-  // Ondernemingsnummer (10 cijfers, zonder BE-prefix) hoort in company_registry, niet in vat.
+  // Ondernemingsnummer (10 cijfers, zonder BE-prefix) hoort in additional_identifiers (BE_EN), niet in vat.
   const reg = parseBeNumber(vat);
   if (reg && !/^BE/i.test(String(vat).trim())) {
     return (await findOrCreateCompanyByRegistry({ name, digits: reg })).id;
@@ -535,12 +535,33 @@ export async function findOrCreateCompanyByVat({ name, vat }) {
   return { id, created: true };
 }
 
-/** Contactpersoon onder een bedrijf, op e-mail. Maakt aan als die ontbreekt. */
-export async function findOrCreatePersonUnder(companyId, { name, email }) {
+/**
+ * Contactpersoon onder een bedrijf, op e-mail. Maakt aan als die ontbreekt.
+ * De klantsync zet een nieuwe webklant vaak al enkele minuten vóór de factuur als
+ * losse persoon in Odoo. Zo'n fiche (aangemaakt rond de bestelling, zonder
+ * bedrijf, facturen of orders) komt onder het bedrijf, in plaats van een dubbel.
+ * Een oudere privéfiche blijft privé (beslissing Thomas 18/12/2026).
+ */
+export async function findOrCreatePersonUnder(companyId, { name, email, orderDate }) {
   const found = await execute('res.partner', 'search', [
     [['parent_id', '=', companyId], ['email', '=ilike', email]],
   ], { limit: 1 });
   if (found.length) return found[0];
+  if (orderDate) {
+    const since = new Date(new Date(orderDate).getTime() - 86400000).toISOString().slice(0, 19).replace('T', ' ');
+    const fresh = await execute('res.partner', 'search', [[
+      ['email', '=ilike', email], ['parent_id', '=', false], ['is_company', '=', false],
+      ['vat', '=', false], ['create_date', '>=', since],
+    ]], { limit: 1 });
+    if (fresh.length) {
+      const used = await execute('account.move', 'search_count', [[['partner_id', '=', fresh[0]]]])
+        + await execute('sale.order', 'search_count', [[['partner_id', '=', fresh[0]]]]);
+      if (!used) {
+        await execute('res.partner', 'write', [[fresh[0]], { parent_id: companyId }]);
+        return fresh[0];
+      }
+    }
+  }
   return execute('res.partner', 'create', [{
     name: name || email,
     email,
@@ -600,8 +621,38 @@ export async function createDraftInvoice({ partnerId, journalId, ref, date, line
     journal_id: journalId,
     ref,
     invoice_date: date,
+    invoice_payment_term_id: 1, // Contant: de klant betaalde al in Shopify
     invoice_line_ids: lines.map((l) => [0, 0, l]),
   }]);
+}
+
+/**
+ * Analytische verdeling (beslissing Thomas 18/12/2026): elke Shopify-verkoop krijgt
+ * Verkoopkanaal Shopify (account 9) plus de productlijn van de productcategorie.
+ */
+export async function setShopifyAnalytics(invoiceId) {
+  const CHANNEL = '9';
+  const lines = await execute('account.move.line', 'search_read', [[
+    ['move_id', '=', invoiceId], ['display_type', '=', 'product'],
+  ]], { fields: ['product_id'] });
+  const models = await execute('account.analytic.distribution.model', 'search_read', [[
+    ['product_categ_id', '!=', false], ['partner_id', '=', false],
+  ]], { fields: ['product_categ_id', 'analytic_distribution'] });
+  const byCateg = new Map(models.map((m) => [m.product_categ_id[0], m.analytic_distribution]));
+  for (const line of lines) {
+    let dist = { [CHANNEL]: 100 };
+    if (line.product_id) {
+      const [prod] = await execute('product.product', 'read', [[line.product_id[0]], ['categ_id']]);
+      const [cat] = prod.categ_id
+        ? await execute('product.category', 'read', [[prod.categ_id[0]], ['parent_path']]) : [];
+      const path = String((cat && cat.parent_path) || '').split('/').filter(Boolean).map(Number).reverse();
+      const categ = path.find((id) => byCateg.has(id));
+      if (categ) {
+        dist = Object.fromEntries(Object.entries(byCateg.get(categ)).map(([k, v]) => [`${k},${CHANNEL}`, v]));
+      }
+    }
+    await execute('account.move.line', 'write', [[line.id], { analytic_distribution: dist }]);
+  }
 }
 
 export async function readInvoice(id) {
@@ -703,13 +754,17 @@ export async function findCompanyIdByVat(vat) {
   return hit ? hit.id : null;
 }
 
-/** Read-only: bedrijf op ondernemingsnummer (company_registry), of null. */
+/**
+ * Read-only: bedrijf op ondernemingsnummer, of null. Odoo 20 kent geen
+ * company_registry meer: het nummer staat in additional_identifiers als BE_EN.
+ */
 export async function findCompanyIdByRegistry(digits) {
   if (!digits) return null;
-  const ids = await execute('res.partner', 'search', [[
-    ['is_company', '=', true], ['company_registry', '=', digits],
-  ]], { limit: 1 });
-  return ids.length ? ids[0] : null;
+  const hits = await execute('res.partner', 'search_read', [[
+    ['additional_identifiers', 'ilike', digits], ['parent_id', '=', false],
+  ]], { fields: ['additional_identifiers'] });
+  const hit = hits.find((r) => r.additional_identifiers && r.additional_identifiers.BE_EN === digits);
+  return hit ? hit.id : null;
 }
 
 /** Bedrijf op ondernemingsnummer zoeken of aanmaken, zonder btw-nummer. */
@@ -718,7 +773,7 @@ export async function findOrCreateCompanyByRegistry({ name, digits }) {
   if (existing) return { id: existing, created: false };
   const id = await execute('res.partner', 'create', [{
     name: name || digits,
-    company_registry: digits,
+    ...(digits ? { additional_identifiers: { BE_EN: digits } } : {}),
     is_company: true,
   }]);
   return { id, created: true };

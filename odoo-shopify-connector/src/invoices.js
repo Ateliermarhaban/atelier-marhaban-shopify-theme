@@ -1,6 +1,8 @@
-// Facturen voor POS-verkopen aan klanten met een btw- of ondernemingsnummer.
+// Facturen voor POS- en webverkopen aan klanten met een btw- of ondernemingsnummer.
 //
-// Per POS-bestelling met een nummer in custom.btw_nummer en zonder tag `factuur-odoo`:
+// Het nummer komt uit (zie vatInfoFor): het btw-veld van Shopify in de checkout, het
+// bedrijfsveld van de checkout, of bij POS custom.btw_nummer van de klant.
+// Per bestelling met een nummer en zonder tag `factuur-odoo`:
 //  1. PLAN (read-only, ook in dry-run): welk nummer, bedrijf, adres, Peppol, taks,
 //     producten, totaal, eerste-5-regel. Daaruit één logregel [factuur].
 //  2. ACTIE (alleen live): concept-factuur, of boeken + betaling (MISC), en
@@ -9,7 +11,7 @@
 // Welk nummer:
 //   - geldig in VIES (BE + 10 cijfers)      -> btw-nummer in vat, Peppol-check
 //   - niet in VIES, wel geldig ondernemingsnr (10 cijfers, mod 97) -> bedrijf op
-//     company_registry, vat leeg, geen Peppol (vrijgesteld, art. 44)
+//     additional_identifiers (BE_EN), vat leeg (vrijgesteld, art. 44)
 //   - geen van beide                        -> concept, reden in log
 //
 // Actie per bestelling:
@@ -44,7 +46,23 @@ function log(...args) {
 const normVat = (v) => String(v || '').replace(/[\s.]/g, '').toUpperCase();
 const round2 = (n) => Math.round(n * 100) / 100;
 
-/** VIES-lookup (openbare EU-dienst). Alleen het nummer wordt verstuurd. */
+const round4 = (n) => Math.round(n * 10000) / 10000;
+
+/** VIES-naam in hoofdletters leesbaar maken: "BV ALEXANDER ORTHOPEDIE" -> "Alexander Orthopedie BV". */
+export function tidyCompanyName(raw) {
+  const name = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!name || name !== name.toUpperCase()) return name;
+  const m = name.match(/^(BVBA|BV|NV|CVBA|CV|VOF|COMMV|VZW|SRL|SPRL|SA|SC|ASBL)\s+(.+)$/);
+  const body = (m ? m[2] : name).toLowerCase().replace(/(^|[\s\-'&.(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+  if (m) return `${body} ${m[1] === 'COMMV' ? 'CommV' : m[1]}`;
+  return body.replace(/\b(bvba|bv|nv|cvba|cv|vof|vzw|srl|sprl|sa|sc|asbl)$/i, (x) => x.toUpperCase());
+}
+
+/**
+ * VIES-lookup (openbare EU-dienst). Alleen het nummer wordt verstuurd.
+ * unavailable = VIES gaf geen antwoord over dit nummer (storing): dat is iets
+ * anders dan een ongeldig nummer.
+ */
 async function viesLookup(vat) {
   const clean = normVat(vat);
   try {
@@ -52,21 +70,22 @@ async function viesLookup(vat) {
       `https://ec.europa.eu/taxation_customs/vies/rest-api/ms/${clean.slice(0, 2)}/vat/${clean.slice(2)}`,
       { headers: { Accept: 'application/json' } }
     );
-    if (!res.ok) return { valid: false };
+    if (!res.ok) return { valid: false, unavailable: true };
     const json = await res.json();
     const txt = (s) => (s && s.trim() !== '---' ? s.trim() : '');
     const lines = txt(json.address).split('\n').map((l) => l.trim()).filter(Boolean);
     const zipCity = (lines[lines.length - 1] || '').match(/^(\S+)\s+(.+)$/);
     return {
       valid: json.isValid === true,
-      name: txt(json.name),
+      unavailable: json.isValid !== true && !!json.userError && !/^INVALID/.test(json.userError),
+      name: tidyCompanyName(txt(json.name)),
       street: lines.length > 1 ? lines[0] : '',
       zip: zipCity ? zipCity[1] : '',
       city: zipCity ? zipCity[2] : '',
     };
   } catch (err) {
     log(`[factuur] VIES-lookup mislukt voor ${clean}:`, err.message);
-    return { valid: false };
+    return { valid: false, unavailable: true };
   }
 }
 
@@ -76,25 +95,36 @@ function paymentMethod(order) {
   return /cash|kas|contant/.test(gateways) ? 'cash' : 'card';
 }
 
+/** Som van de kortingen op een regel of verzendlijn (ook automatische kortingen en sets). */
+function discountOf(item) {
+  if (Array.isArray(item.discount_allocations)) {
+    return round2(item.discount_allocations.reduce((s, d) => s + Number(d.amount || 0), 0));
+  }
+  return Number(item.total_discount || 0);
+}
+
 /** Factuurregels (prijzen incl. btw, na korting). Read-only. */
 async function buildLines(order, taxId) {
   const lines = [];
   const notes = [];
   for (const item of order.line_items || []) {
     const qty = Number(item.quantity) || 1;
-    const unit = round2((Number(item.price) * qty - Number(item.total_discount || 0)) / qty);
+    const discount = discountOf(item);
+    const unit = round4((Number(item.price) * qty - discount) / qty);
+    const note = discount > 0 ? `Korting van € ${discount.toFixed(2).replace('.', ',')} incl. btw verrekend` : '';
     const productId = item.sku ? await odoo.findProductBySku(item.sku) : null;
     if (!productId) notes.push(`product ${item.sku || item.title} niet in Odoo`);
     lines.push({
-      name: item.title,
+      // Odoo zet de productnaam er zelf voor; de omschrijving is dan enkel de korting.
+      name: productId ? note : [item.name || item.title, note].filter(Boolean).join('\n'),
       quantity: qty,
       price_unit: unit,
       tax_ids: [[6, 0, [taxId]]],
       ...(productId ? { product_id: productId } : {}),
     });
   }
-  const shipping = (order.shipping_lines || []).reduce((s, l) => s + Number(l.price || 0), 0);
-  if (shipping > 0) {
+  const shipping = (order.shipping_lines || []).reduce((s, l) => s + Number(l.price || 0) - discountOf(l), 0);
+  if (round2(shipping) > 0) {
     lines.push({ name: 'Verzending', quantity: 1, price_unit: round2(shipping), tax_ids: [[6, 0, [taxId]]] });
   }
   return { lines, notes };
@@ -110,16 +140,24 @@ async function planOrder(order, info, taxId) {
 
   // 1. Welk nummer?
   const be = parseBeNumber(info.vat);
+  // VIES-storing: Shopify controleerde het nummer zelf al bij de bestelling (info.valid).
+  // Zonder die controle of zonder bedrijfsnaam: fout, dus niets boeken en volgende run opnieuw.
+  const lookup = async (vat) => {
+    const r = await viesLookup(vat);
+    if (!r.unavailable) return r;
+    if (info.valid && info.company) return { ...r, valid: true };
+    throw new Error(`VIES niet bereikbaar voor ${vat}`);
+  };
   let kind = null;      // 'vat' | 'registry'
   let vatValue = '';    // btw-nummer voor het vat-veld
   let digits = null;    // ondernemingsnummer
   let vies = null;
   if (be) {
-    vies = await viesLookup(`BE${be}`);
+    vies = await lookup(`BE${be}`);
     if (vies.valid) { kind = 'vat'; vatValue = `BE${be}`; }
     else { kind = 'registry'; digits = be; }
   } else {
-    vies = await viesLookup(info.vat);
+    vies = await lookup(info.vat);
     if (vies.valid) { kind = 'vat'; vatValue = normVat(info.vat); }
     else reasons.push('geen geldig btw- of ondernemingsnummer');
   }
@@ -153,6 +191,16 @@ async function planOrder(order, info, taxId) {
   const expected = Number(order.total_price);
   if (taxId && Math.abs(round2(sum) - expected) > 0.01) {
     reasons.push(`totaal ${round2(sum)} wijkt af van Shopify ${expected}`);
+  }
+
+  // De factuur rekent altijd 21 %. Klopt dat niet met Shopify (verlegde btw bij een
+  // buitenlands bedrijf, ander tarief) of is er met een cadeaubon betaald (btw zat al
+  // op de bon), dan blijft ze in concept.
+  if (order.total_tax !== undefined && Math.abs(Number(order.total_tax) - (expected - expected / 1.21)) > 0.05) {
+    reasons.push(`btw in Shopify (${order.total_tax}) is geen 21 %`);
+  }
+  if ((order.payment_gateway_names || []).some((g) => /gift_?\s?card|cadeau/i.test(g))) {
+    reasons.push('betaald met cadeaubon');
   }
 
   const n = await odoo.countConnectorInvoices();
@@ -203,21 +251,25 @@ async function executePlan(order, plan) {
   const bill = order.billing_address || {};
   const personName = [bill.first_name || (order.customer && order.customer.first_name), bill.last_name || (order.customer && order.customer.last_name)]
     .filter(Boolean).join(' ') || plan.email;
-  const personId = plan.email ? await odoo.findOrCreatePersonUnder(companyId, { name: personName, email: plan.email }) : null;
+  const personId = plan.email ? await odoo.findOrCreatePersonUnder(companyId, { name: personName, email: plan.email, orderDate: order.created_at }) : null;
 
   // Adres aanvullen (overschrijft niets).
   const ba = order.billing_address || {};
   const vies = plan.vies;
-  await odoo.fillCompanyAddress(companyId, {
+  const address = {
     street: ba.address1 || (vies && vies.street) || '',
     zip: ba.zip || (vies && vies.zip) || '',
     city: ba.city || (vies && vies.city) || '',
     countryCode: ba.country_code || (plan.kind === 'vat' ? plan.vatValue.slice(0, 2) : 'BE'),
-  });
+  };
+  await odoo.fillCompanyAddress(companyId, address);
+  if (personId) await odoo.fillCompanyAddress(personId, address);
 
+  // Factuur op de besteller als contactpersoon; Odoo boekt ze op het bedrijf.
   const invoiceId = await odoo.createDraftInvoice({
-    partnerId: companyId, journalId: SALES_JOURNAL_ID, ref, date, lines: plan.lines,
+    partnerId: personId || companyId, journalId: SALES_JOURNAL_ID, ref, date, lines: plan.lines,
   });
+  await odoo.setShopifyAnalytics(invoiceId);
   const inv = await odoo.readInvoice(invoiceId);
   if (Math.abs(inv.amount_total - plan.total) > 0.01) {
     log(`[factuur] ${order.name}: totaal Odoo ${inv.amount_total} <> Shopify ${plan.total}. Blijft concept.`);
@@ -264,7 +316,8 @@ async function executePlan(order, plan) {
 /**
  * Btw-gegevens van een bestelling:
  *  - webshop: uit het bedrijfsveld van de checkout ("Bedrijfsnaam en btw-nummer"),
- *    eerst het factuuradres, dan het verzendadres;
+ *    eerst het factuuradres, dan het verzendadres; staat er daar geen, dan uit het
+ *    btw-veld van Shopify zelf (tijdlijn van de bestelling);
  *  - POS: uit het klantgegevens-formulier (metafields), zoals voorheen.
  */
 async function vatInfoFor(order) {
@@ -273,7 +326,10 @@ async function vatInfoFor(order) {
       const hit = addr && extractVatFromText(addr.company);
       if (hit) return { vat: hit.vat, company: hit.company, email: order.email || order.contact_email || '' };
     }
-    return null;
+    const hit = await shopify.getOrderVatFromEvents(order.id);
+    if (!hit) return null;
+    const company = [order.billing_address, order.shipping_address].map((a) => a && a.company).find(Boolean) || '';
+    return { vat: hit.vat, valid: hit.valid, company, email: order.email || order.contact_email || '' };
   }
   if (!order.customer) return null; // anonieme POS-verkoop
   return shopify.getCustomerVatInfo(order.customer.id);

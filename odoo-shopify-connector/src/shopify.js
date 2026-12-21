@@ -490,6 +490,37 @@ export async function listPosOrdersNeedingInvoice({ sinceDays = 7, invoiceTag = 
 }
 
 /**
+ * Btw-nummer dat de klant in het btw-veld van Shopify zelf invulde (checkout).
+ * Dat nummer staat niet op de bestelling, wel in de tijdlijn: gebeurtenis
+ * 'reverse_charge_exemption_applied' met arguments [nummer, btw verlegd?, status],
+ * bv. ["BE0893434039", false, "VALID"]. Geeft { vat, valid } of null.
+ */
+export async function getOrderVatFromEvents(orderId) {
+  let after = null;
+  let hit = null;
+  do {
+    const data = await shopifyGraphql(`query($id: ID!, $after: String) {
+      order(id: $id) {
+        events(first: 100, after: $after) {
+          nodes { ... on BasicEvent { action arguments } }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }`, { id: `gid://shopify/Order/${orderId}`, after });
+    const events = data && data.order && data.order.events;
+    if (!events) return hit;
+    for (const e of events.nodes || []) {
+      if (!e || !/^reverse_charge_exemption/.test(e.action || '')) continue;
+      const args = typeof e.arguments === 'string' ? JSON.parse(e.arguments) : e.arguments;
+      const vat = String((args && args[0]) || '').replace(/[\s.]/g, '').toUpperCase();
+      if (/^[A-Z]{2}[0-9A-Z]{6,12}$/.test(vat)) hit = { vat, valid: args[2] === 'VALID' };
+    }
+    after = events.pageInfo.hasNextPage ? events.pageInfo.endCursor : null;
+  } while (after);
+  return hit;
+}
+
+/**
  * Btw-nummer, bedrijfsnaam en e-mail van een klant (via GraphQL: de metafields
  * komen uit het klantgegevens-formulier).
  */

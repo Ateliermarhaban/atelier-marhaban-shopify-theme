@@ -145,3 +145,10 @@ Elke run controleert de sync de Faire-orders: geleverd anders dan besteld geeft 
 to-do "aanpassen in Faire" (label `faire-afwijking`), een levering die 2 dagen
 openstaat een to-do "valideren" (label `faire-levering-herinnerd`), zoals besteld
 het label `faire-gecontroleerd`. Faire-orders krijgen nooit een factuur van de sync.
+
+## Facturen voor bestellingen met btw-nummer
+
+- Bron van het nummer: het bedrijfsveld van de checkout, anders het btw-veld van Shopify zelf (tijdlijngebeurtenis `reverse_charge_exemption_applied`), of bij POS het metafield `custom.btw_nummer`.
+- Vereist in Odoo: verkoopbelasting "21% incl." (prijs inclusief btw). Zonder dat tarief blijft elke factuur een leeg concept.
+- De factuur staat op de besteller als contactpersoon onder het bedrijf. Label `factuur-odoo` houdt de bestelling uit de maandboeking.
+- Concept bij: eerste 5 facturen, afwijkend totaal, btw in Shopify geen 21 %, (deels) betaald met cadeaubon, product niet in Odoo, geen adres.
