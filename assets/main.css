@@ -11096,3 +11096,33 @@ model-viewer .container {
 /* Atelier Marhaban: tegels in het productoverzicht met witrand */
 .image-cont--tegel { background: #f7f3ec; }
 .image-cont--tegel .product-block__image img, .image-cont--tegel .product-block__image .img-ar { transform: scale(0.88); transform-origin: center; }
+
+/* Atelier Marhaban: cookiebanner van Shopify, dekkende achtergrond en compact op gsm */
+#shopify-pc__banner.shopify-pc__banner__dialog { background-color: #f7f1ed; }
+@media only screen and (max-width: 767.98px) {
+  #shopify-pc__banner.shopify-pc__banner__dialog {
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 14px 16px 6px;
+    font-size: 14px;
+  }
+  #shopify-pc__banner .shopify-pc__banner__body {
+    margin-bottom: 0;
+  }
+  #shopify-pc__banner .shopify-pc__banner__btns {
+    flex-flow: row wrap;
+    gap: 0 8px;
+  }
+  #shopify-pc__banner .shopify-pc__banner__btns button {
+    flex: 1 1 0;
+    min-height: 42px;
+    margin: 10px 0 0;
+    padding: 8px;
+  }
+  #shopify-pc__banner .shopify-pc__banner__btns button.shopify-pc__banner__btn-manage-prefs {
+    flex: 1 0 100%;
+    order: 3;
+    min-height: 36px;
+    margin-top: 2px;
+  }
+}
