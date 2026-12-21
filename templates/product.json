@@ -25,6 +25,7 @@
         },
         "richtext_izcn77": {
           "type": "richtext",
+          "disabled": true,
           "settings": {
             "richtext": "<p><em>prijs per m2</em></p>",
             "icon": "price_tag",
