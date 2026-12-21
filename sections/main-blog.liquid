@@ -8,7 +8,7 @@
 
   <div class="utility-bar" {%- render 'animation-attrs', attrs: 'data-cc-animate' -%}>
     <div class="utility-bar__left">
-      {% if blog.all_tags.size > 0 %}
+      {% if blog.all_tags.size > 0 and request.locale.iso_code == 'nl' %}
         <div class="utility-bar__item">
           <link-dropdown class="link-dropdown link-dropdown--left-aligned link-dropdown--with-icon">
             <div class="visually-hidden" id="filter-dropdown-heading">{{ 'blogs.filtering.filter_by' | t | escape }}</div>

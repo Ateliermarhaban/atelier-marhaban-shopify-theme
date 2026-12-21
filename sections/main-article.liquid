@@ -70,7 +70,7 @@
     </div>
     {% endif %}
 
-    {%- if section.settings.show_article_tags -%}
+    {%- if section.settings.show_article_tags and request.locale.iso_code == 'nl' -%}
       {% capture tag_markup %}
         <div class="iconmeta tags">
           <span class="label">{{ 'blogs.tags.label' | t }}:</span>
