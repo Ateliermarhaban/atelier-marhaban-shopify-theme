@@ -715,6 +715,7 @@ export async function reconcileWithInvoice(invoiceId, paymentId, companyId) {
   return true;
 }
 
+const INVOICE_COPY_PARTNER_ID = 253; // thomas+facturen@atelier-marhaban.com
 const isNoneFault = (err) => /cannot marshal None/i.test(String(err && err.message));
 
 /**
@@ -728,8 +729,9 @@ export async function sendInvoice(invoiceId, { viaPeppol = false, mailPartnerId 
   const wizardId = await execute('account.move.send.wizard', 'create', [{ move_id: invoiceId }], ctx);
   const methods = viaPeppol ? ['email', 'peppol'] : ['email'];
   const vals = { sending_methods: methods };
-  // De mail gaat naar de contactpersoon met e-mailadres, niet naar het bedrijf zelf.
-  if (mailPartnerId) vals.mail_partner_ids = [[6, 0, [mailPartnerId]]];
+  // De mail gaat naar de contactpersoon met e-mailadres, niet naar het bedrijf zelf,
+  // en naar de vaste kopie voor Thomas (partner "Atelier Marhaban (kopie facturen)").
+  if (mailPartnerId) vals.mail_partner_ids = [[6, 0, [mailPartnerId, INVOICE_COPY_PARTNER_ID]]];
   await execute('account.move.send.wizard', 'write', [[wizardId], vals], ctx);
   try {
     await execute('account.move.send.wizard', 'action_send_and_print', [[wizardId]], ctx);
