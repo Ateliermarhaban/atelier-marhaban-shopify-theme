@@ -143,23 +143,23 @@
         "t1": {
           "type": "text",
           "settings": {
-            "text": "Kaarsen gratis verstuurd tot 23 december",
+            "text": "Bestellingen vanaf 23 december versturen we op 4 januari",
             "color": "#dec8b8",
-            "link": "shopify://collections/geurkaarsen-1",
+            "link": "",
             "use_h1": false,
             "stencil_all_text": false,
-            "stencil_text": "gratis"
+            "stencil_text": "4 januari"
           }
         },
         "t2": {
           "type": "text",
           "settings": {
-            "text": "Uniek in België: geurkaarsen uit Marrakech",
+            "text": "Een fijn eindejaar en de beste wensen voor 2027",
             "color": "#dec8b8",
-            "link": "shopify://collections/geurkaarsen-1",
+            "link": "",
             "use_h1": false,
             "stencil_all_text": false,
-            "stencil_text": "Uniek"
+            "stencil_text": "2027"
           }
         }
       },
